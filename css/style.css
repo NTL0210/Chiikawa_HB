@@ -535,14 +535,9 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
   line-height: 1.45; font-weight: 500; text-wrap: balance;
 }
 .greet__msg p { margin: 0; }
+.greet__msg p + p { margin-top: .55em; }
 .greet__sign { margin: 12px 6% 0 0; text-align: right; font-size: 19px; font-weight: 700; rotate: -3deg; }
 
-.wall__tab {
-  display: inline-block; margin-bottom: 16px; padding: 5px 14px 6px;
-  background: var(--yellow); border: 3px solid var(--ink); border-radius: 12px 15px 13px 11px;
-  font-weight: 800; font-size: 13.5px; letter-spacing: .09em; color: var(--ink);
-  rotate: -1.6deg; box-shadow: 0 3px 0 rgba(70, 58, 49, .08);
-}
 
 /* the crew along the bottom of the greeting column */
 .crew { display: flex; align-items: flex-end; margin-top: 26px; }
@@ -612,7 +607,6 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
 .pol.is--empty { cursor: default; }
 
 /* the board settles once, then stays quiet */
-.keepsake.is-live .wall__tab { animation: c-pop .5s cubic-bezier(.3, 1.25, .4, 1) .08s backwards; }
 .keepsake.is-live .greet__kicker { animation: c-pop .45s cubic-bezier(.3, 1.3, .4, 1) .22s backwards; }
 .keepsake.is-live .crew-slot { animation: c-rise .6s cubic-bezier(.22, .9, .32, 1.05) backwards; }
 .keepsake.is-live .crew-slot:nth-child(2) { animation-delay: .16s; }
@@ -861,10 +855,6 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
 }
 
 .scrapbook { min-width: 0; text-align: center; }
-.scrapbook .wall__tab {
-  margin-bottom: 30px; padding: 3px 8px; background: linear-gradient(transparent 52%,#ffe694 52% 88%,transparent 88%);
-  border: none; box-shadow: none; letter-spacing: 0; font-size: clamp(17px, 2vw, 23px);
-}
 .crew { justify-content: center; }
 .see-photos { display: none; }
 .replay { grid-column: 1 / -1; justify-self: center; margin: 0; }

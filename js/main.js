@@ -29,7 +29,6 @@
     });
   }
   if (cfg.kicker && $('#kicker')) $('#kicker').textContent = cfg.kicker;
-  if (cfg.wallTab && $('#wallTab')) $('#wallTab').textContent = cfg.wallTab;
 
   /* ---------- 2. photos on the keepsake page (six slots) ---------- */
   var pols = $$('.pol');
@@ -149,7 +148,7 @@
   var pokes = 0;
   var reactionTimer;
   var heroes = $$('.s1-art .char');
-  var wishLine = 'Quả dâu ở giữa để Big Bro nha.';
+  var wishLine = 'Chừa tao trái dâu ở giữa nha.';
   function defaultLine() { return candlesOut ? wishLine : firstLine; }
   function cheer() {
     if (reduceMotion || !heroes[0].animate) return;
@@ -169,11 +168,11 @@
       clearTimeout(reactionTimer);
       if (pokes % 3 === 0) {
         cheer();
-        tease.textContent = pokes === 3 ? 'Chọc ba lần rồi. Tha cho cái má đi!' : pokes + ' lần rồi, cái má có tội gì?!';
+        tease.textContent = pokes === 3 ? 'Chọc ba lần rồi đó má =)))' : pokes + ' lần rồi, tha tao đi!';
         if (!reduceMotion) party.burst(hero);
       } else {
         if (!reduceMotion) pose(hero, 'is-react', 600);
-        tease.textContent = i ? 'Ê, lệch nón rồi!' : 'Bấm cái bánh, ai kêu bấm má?!';
+        tease.textContent = i ? 'Ê, rớt nón tao!' : 'Bấm cái bánh, ai kêu bấm tao?';
       }
       reactionTimer = setTimeout(function () { tease.textContent = defaultLine(); }, 2450);
     });
@@ -383,7 +382,7 @@
     ['is-deco1', 'is-deco2', 'is-deco3'].forEach(function (c, i) {
       later(function () {
         giftS3.classList.add(c);                      /* bow, then candle, then note */
-        openHint.textContent = ['Nơ buộc xong rồi.', 'Thêm một cây nến…', 'Và thiệp của Big Bro.'][i];
+        openHint.textContent = ['Buộc cái nơ đã…', 'Ủa, còn cây nến.', 'Xém quên cái thiệp.'][i];
         beats[i]();
       }, base + i * gap);
     });
@@ -391,7 +390,7 @@
       openWrap.classList.add('is-ready');
       btnOpen.disabled = false;
       s3.classList.add('is-ready');
-      openHint.textContent = 'Lần này không hù nữa.';
+      openHint.textContent = 'Hết hù rồi, tao thề.';
     }, base + 3 * gap + (reduceMotion ? 60 : 200));
   }
 
@@ -620,7 +619,7 @@
     openWrap.classList.remove('is-ready');
     s3.classList.remove('is-ready', 'is-packing');
     replay.classList.remove('is-on');
-    openHint.textContent = 'Đang buộc nơ…';
+    openHint.textContent = 'Chờ tao gói cái…';
     btnOpen.disabled = true;
 
     $$('.pick').forEach(function (btn) {

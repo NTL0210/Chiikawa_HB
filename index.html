@@ -222,8 +222,8 @@
                 <div class="canvas s2-canvas">
                     <div class="s2-top">
                         <header class="scene-head s2-head">
-                            <h2 id="s2Title">Big Bro giấu bánh rồi.</h2>
-                            <p class="lede">Gấu Trúc gom đủ ba món rồi thổi nến nha.</p>
+                            <h2 id="s2Title">Kiếm bánh hả Cúc?</h2>
+                            <p class="lede">Lấy giùm tao cái nơ, cây nến với tấm thiệp đã.</p>
                         </header>
 
                         <!-- small integrated 3-item indicator -->
@@ -249,7 +249,7 @@
                     <div class="s2-art">
                         <!-- station 1: Momonga — the ribbon is tied around her tail -->
                         <article class="station station--momonga" data-station="ribbon">
-                            <p class="st-say" data-miss="Mượn nơ xíu nhé?" data-thank="Ủa, lấy luôn hả?">Mượn nơ xíu nhé?</p>
+                            <p class="st-say" data-miss="Nơ này hợp tao hông?" data-thank="Ê, tao mới đeo mà!">Nơ này hợp tao hông?</p>
                             <div class="station__scene">
                                 <span class="ground-shadow" aria-hidden="true"></span>
                                 <div class="char char--momonga" aria-hidden="true">
@@ -265,7 +265,7 @@
 
                         <!-- station 2: Kurimanju — the star candle is by his cup -->
                         <article class="station station--kurimanju" data-station="candle">
-                            <p class="st-say" data-miss="Nến ở đây này." data-thank="Bánh để Big Bro lo.">Nến ở đây này.</p>
+                            <p class="st-say" data-miss="Nến nè, lấy đi." data-thank="Khoan, đừng thổi!">Nến nè, lấy đi.</p>
                             <div class="station__scene">
                                 <span class="ground-shadow" aria-hidden="true"></span>
                                 <div class="char char--kurimanju" aria-hidden="true">
@@ -281,7 +281,7 @@
 
                         <!-- station 3: Raccoon — the birthday note is tucked into his scarf -->
                         <article class="station station--raccoon" data-station="note">
-                            <p class="st-say" data-miss="Phong bì hơi dày…" data-thank="Tại gấp thư làm tám.">Phong bì hơi dày…</p>
+                            <p class="st-say" data-miss="Tưởng có tiền hả?" data-thank="Thiệp thôi má =)))">Tưởng có tiền hả?</p>
                             <div class="station__scene">
                                 <span class="ground-shadow" aria-hidden="true"></span>
                                 <div class="char char--raccoon" aria-hidden="true">
@@ -355,9 +355,9 @@
                         </button>
                     </div>
                     <div class="invitation">
-                        <p id="tease" aria-live="polite">Thổi nến đi. Bấm vô cái bánh á.</p>
+                        <p id="tease" aria-live="polite">Ước đi rồi bấm vô bánh để thổi nến nha.</p>
                         <button class="btn unwrap" id="s1Box" type="button" aria-controls="s3" disabled>
-                            Big Bro, quà đâu?
+                            Rồi quà tao đâu?
                             <svg id="giftS1" aria-hidden="true" viewBox="0 0 42 24" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M3 14Q16 10 38 12M28 3l11 9-12 9"/>
                             </svg>
@@ -376,11 +376,11 @@
                 <div class="canvas s3-canvas">
                     <div class="s3-art">
                         <header class="scene-head s3-head">
-                            <h2 id="s3Title">Tự gói, tự mở luôn nha.</h2>
+                            <h2 id="s3Title">Đây, quà mày nè.</h2>
                         </header>
 
                         <div class="s3-lineup">
-                            <p class="say s3-say">Big Bro phụ nhìn.<i aria-hidden="true"></i></p>
+                            <p class="say s3-say">Còn dám bấm hông?<i aria-hidden="true"></i></p>
 
                             <div class="char char--momonga s3-char s3-momonga" aria-hidden="true">
                                 <img src="assets/characters/momonga.png" alt="">
@@ -421,7 +421,7 @@
 
                         <div class="s3-openwrap" id="openWrap">
                             <button class="btn btn--open" id="btnOpen" type="button" disabled>Mở quà</button>
-                            <p class="hint s3-hint" id="openHint">Đang buộc nơ…</p>
+                            <p class="hint s3-hint" id="openHint">Chờ tao gói cái…</p>
                         </div>
                     </div>
                 </div>
@@ -435,11 +435,11 @@
         <!-- ==================================================================
              KEEPSAKE — editorial photo page (locked until the story is done)
         ================================================================== -->
-        <section class="keepsake is-locked" id="keepsake" aria-labelledby="wallTab" inert aria-hidden="true">
+        <section class="keepsake is-locked" id="keepsake" aria-labelledby="greetingTitle" inert aria-hidden="true">
             <div class="board-page">
                 <header class="greet">
                     <img class="greet__flags" src="assets/scene/card-flags.svg" alt="">
-                    <h2 class="greet__title">
+                    <h2 class="greet__title" id="greetingTitle">
                         <span class="greet__kicker" id="kicker">Chúc mừng sinh nhật,</span>
                         <span class="greet__name"><span class="js-name">Cúc Gấu Trúc</span>!</span>
                     </h2>
@@ -460,11 +460,10 @@
                         </div>
                     </div>
 
-                    <button type="button" id="seePhotos" class="see-photos" aria-controls="photos">Xem album ↓</button>
+                    <button type="button" id="seePhotos" class="see-photos" aria-controls="photos">Coi hình ↓</button>
                 </header>
 
                 <div class="scrapbook">
-                <div class="wall__tab" id="wallTab">Ba giai đoạn bấm link Big Bro gửi</div>
                 <div class="photos" id="photos" aria-label="Ảnh kỷ niệm và phiếu quà bí mật">
                     <button class="pol pol--1" type="button" title="Bấm để xem ảnh">
                         <span class="pol__mat"><img class="pol__img" alt="Kỷ niệm 01"></span>

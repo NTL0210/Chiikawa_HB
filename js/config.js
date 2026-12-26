@@ -8,8 +8,7 @@
    1. `name`      — biệt danh trên hộp quà. `cardName` là tên trên thiệp cuối.
    2. `message`   — lời chúc. Mỗi phần tử của mảng = 1 dòng xuống hàng.
    3. `kicker`    — nhãn nhỏ phía trên tiêu đề trang kỷ niệm.
-   4. `wallTab`   — nhãn tab của trang kỷ niệm.
-   5. `photos`    — 6 ô ảnh trên trang kỷ niệm (KỶ NIỆM):
+   4. `photos`    — 6 ô ảnh trên trang kỷ niệm (KỶ NIỆM):
                     - `src`      : đường dẫn ảnh. Hỗ trợ .jpg / .jpeg / .png / .webp
                                    (đặt ảnh vào thư mục `assets/PIC/` rồi trỏ `src`
                                    tới đúng tên file trong đó).
@@ -31,21 +30,21 @@ window.CHIKAWA_GIFT = {
 
   /* ---- Lời chúc (mỗi dòng 1 phần tử) -------------------------------------- */
   message: [
-    'Chúc bẹn Cúc một ngày SN vui vẻ!',
-    'Đừng ghim tao vụ hù này.'
+    'Chúc mày tuổi mới vui vẻ, làm gì cũng suôn sẻ, tiền vô đều đều.',
+    'Đứa nào chọc mày tức thì gọi tao chửi phụ.',
+    'Riêng vụ hù hồi nãy thì đừng ghim tao nha =)))'
   ],
 
   /* ---- Nhãn phụ (thường không cần sửa) ------------------------------------ */
   kicker: 'Chúc mừng sinh nhật,',
-  wallTab: 'Ba giai đoạn bấm link Big Bro gửi',
 
   /* ---- 6 ô ảnh trên trang kỷ niệm ----------------------------------------- */
   photos: [
     { src: 'assets/PIC/01.webp', alt: 'Cúc Gấu Trúc chống cằm', position: '50% 30%' },
-    { voucher: 'Thẻ miễn cà khịa', icon: 'assets/characters/poses/chiikawa-fly.png', joke: 'Có hiệu lực 24 giờ. Tính từ hôm qua.' },
+    { voucher: 'Nay tao tha', icon: 'assets/characters/poses/chiikawa-fly.png', joke: 'Từ giờ tới hết ngày tao không chọc mày nữa. Mai tính.' },
     { voucher: 'Xóa ảnh dìm', icon: 'assets/characters/poses/hachiware-happy.png', joke: 'Mày ráng giấu hình dìm m đi, mốt t đào được là m chết nha con.' },
     { src: 'assets/PIC/04.webp', alt: 'Cúc Gấu Trúc nháy mắt, giơ tay chữ V', position: '35% 42%' },
-    { voucher: 'Một lời khen', icon: 'assets/characters/usagi.png', joke: 'Gấu Trúc có gu chọn bạn tốt đấy. Ví dụ như Big Bro.' },
+    { voucher: 'Khen thiệt nè', icon: 'assets/characters/usagi.png', joke: 'Tấm mày cầm hoa đẹp thiệt á. Ừ, tao khen mày đó.' },
     { src: 'assets/PIC/06.webp', framed: true, alt: 'Gấu Trúc cầm bó hoa hồng', position: '50% 50%' }
   ]
 };
