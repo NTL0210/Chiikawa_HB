@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Hydration failed. The server rendered text didn't match the client.">
+    <meta name="robots" content="noindex, noarchive, noimageindex">
+    <meta name="referrer" content="no-referrer">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Runtime Error">
+    <meta property="og:description" content="Hydration failed. The server rendered text didn't match the client.">
+    <meta property="og:image" content="https://ntl0210.github.io/Chiikawa_HB/assets/scene/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Recoverable Error">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#dedede">
+    <link rel="icon" type="image/svg+xml" href="assets/scene/tab.svg">
+    <title>Runtime Error</title>
+    <!-- Both subsets are used on first paint (Vietnamese + Latin). crossorigin is
+         required: fonts are always fetched in CORS mode and omitting it would
+         cause a duplicate download. -->
+    <link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/baloo2-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/intro.css">
+    <link rel="stylesheet" href="css/book.css">
+</head>
+
+<body class="starting">
+    <section id="intro" aria-labelledby="faultTitle">
+        <div class="fault" lang="en">
+            <div class="dev-nav">
+                <div class="pager">
+                    <button disabled aria-label="Previous error"><svg viewBox="0 0 16 16"><path d="m9.5 3.5-4.5 4.5 4.5 4.5"/></svg></button>
+                    1<span>/</span>1
+                    <button disabled aria-label="Next error"><svg viewBox="0 0 16 16"><path d="m6.5 3.5 4.5 4.5-4.5 4.5"/></svg></button>
+                    <svg class="slope" viewBox="0 0 56 43"><path d="M0 1H6C30 1 25 42 50 42H56V45H0" /></svg>
+                </div>
+                <div class="build">
+                    <svg class="slope" viewBox="0 0 56 43"><path d="M0 1H6C30 1 25 42 50 42H56V45H0" /></svg>
+                    <span class="version">Next.js 16.2.9 <b>Turbopack</b></span>
+                </div>
+            </div>
+            <div class="dev-panel">
+                <div class="trace">
+                    <div class="fault-bar">
+                        <h1 id="faultTitle">Recoverable Error</h1>
+                        <button id="copyError" type="button" title="Copy error info" aria-label="Copy error info">
+                            <svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5"/><path d="M10.5 3.5v-1q0-1-1-1h-7q-1 0-1 1v7q0 1 1 1h1"/></svg>
+                        </button>
+                        <a href="https://nextjs.org/docs/messages/react-hydration-error" target="_blank" rel="noreferrer" title="Open error documentation" aria-label="Open error documentation">
+                            <svg viewBox="0 0 16 16"><path d="M8 4Q5 1 1 2v11q4-1 7 1 3-2 7-1V2Q11 1 8 4v10"/></svg>
+                        </a>
+                        <button id="collapseError" type="button" title="Minimize" aria-label="Minimize error">
+                            <svg viewBox="0 0 16 16"><path d="M2 6h4V2m4 12v-4h4M6 6 1 1m9 9 5 5"/></svg>
+                        </button>
+                    </div>
+                    <div class="cause">
+                        Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+                        <ul>
+                            <li>A server/client branch <code>if (typeof window !== 'undefined')</code>.</li>
+                            <li>Variable input such as <code>Date.now()</code> or <code>Math.random()</code> which changes each time it's called.</li>
+                            <li>Date formatting in a user's locale which doesn't match the server.</li>
+                            <li>External changing data without sending a snapshot of it along with the HTML.</li>
+                            <li>Invalid HTML tag nesting.</li>
+                        </ul>
+                        It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+                    </div>
+                    <button class="expand-error" type="button" aria-expanded="false">Show More</button>
+                    <p class="docs">See more info here: <a href="https://nextjs.org/docs/messages/react-hydration-error" target="_blank" rel="noreferrer">https://nextjs.org/docs/messages/react-hydration-error</a></p>
+                    <div class="source">
+                        <details>
+                        <summary><span>Component stack</span><span class="legend"><b>+</b> Client <b>−</b> Server</span></summary>
+                            <div class="ancestors">  &lt;RootLayout&gt;
+    &lt;html lang="vi"&gt;
+      &lt;body&gt;</div>
+                        </details>
+                        <div class="excerpt">
+                            <div>        &lt;Page&gt;</div>
+                            <div>          &lt;Clock&gt;</div>
+                            <div>            &lt;time&gt;</div>
+                            <div class="added">+             <span>00:00:00</span></div>
+                            <div class="deleted">-             <span>23:59:59</span></div>
+                        </div>
+                    </div>
+                    <div class="code-frame">
+                        <div class="filename">src/app/page.tsx (18:7) <span>@ Clock</span></div>
+                        <pre>  16 |   <b>return</b> (
+  17 |     &lt;main&gt;
+<i>&gt;</i> 18 |       &lt;time&gt;{now.toLocaleTimeString()}&lt;/time&gt;
+     |       <i>^</i>
+  19 |     &lt;/main&gt;
+  20 |   )</pre>
+                    </div>
+                    <details class="stack">
+                        <summary>Call Stack <b>12</b></summary>
+                        <code>time <small>&lt;anonymous&gt;</small><br>Clock <small>src/app/page.tsx (18:7)</small><br>Page <small>src/app/page.tsx (30:5)</small></code>
+                        <details><summary>Show 9 ignore-listed frames</summary>
+                            <code>throwOnHydrationMismatch<br>prepareToHydrateHostInstance<br>completeWork<br>runWithFiberInDEV<br>completeUnitOfWork<br>performUnitOfWork<br>workLoopConcurrentByScheduler<br>renderRootConcurrent<br>performWorkOnRoot</code>
+                        </details>
+                    </details>
+                </div>
+                <div class="recovery">
+                    <span id="recoveryStatus" role="status"></span>
+                    <button type="button" id="resetPage">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg><span>Reset</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <button id="issue" lang="en" type="button" aria-expanded="true" aria-label="Toggle error details">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V6l14 17M18 5v11" fill="none" stroke="currentColor" stroke-width="2"/></svg>1 Issue <span>×</span>
+        </button>
+        <button id="restoreError" lang="en" type="button" hidden>Application error: a client-side exception has occurred (see the browser console for more information).</button>
+        <div class="after-reset">
+            <span class="timecode" aria-hidden="true">00:00:00</span>
+            <div class="lurker" aria-hidden="true">
+                <img src="assets/characters/usagi.png" alt="">
+            </div>
+            <img class="shock" src="assets/scene/midnight.svg" alt="" aria-hidden="true">
+            <p id="whisper" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <button id="skipIntro" type="button" hidden>Bỏ qua <span aria-hidden="true">›</span></button>
+    </section>
+
+    <!-- Shared vector props: drawn in-page, no external files, no baked-in text. -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="sym-bow" viewBox="0 0 100 76">
+                <path d="M46 46 C 40 57 32 65 21 71 L 39 71 C 44 63 48 56 52 48 Z" fill="#ff98c9" stroke="#463a31" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M54 46 C 60 57 68 65 79 71 L 61 71 C 56 63 52 56 48 48 Z" fill="#ff98c9" stroke="#463a31" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M50 38 C 34 8 6 6 8 30 C 10 50 34 50 50 40 Z" fill="#ff98c9" stroke="#463a31" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M50 38 C 66 8 94 6 92 30 C 90 50 66 50 50 40 Z" fill="#ff98c9" stroke="#463a31" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M21 29 C 29 23 39 28 44 37 M79 29 C 71 23 61 28 56 37" fill="none" stroke="#463a31" stroke-width="4" stroke-linecap="round"/>
+                <ellipse cx="50" cy="40" rx="10.5" ry="11.5" fill="#fff3a6" stroke="#463a31" stroke-width="5"/>
+            </symbol>
+            <symbol id="sym-candle" viewBox="0 0 84 126">
+                <ellipse cx="42" cy="114" rx="36" ry="8" fill="#fffdf4" stroke="#463a31" stroke-width="5"/>
+                <path d="M14 110 C 14 90 24 82 42 82 C 60 82 70 90 70 110 Z" fill="#fff3a6" stroke="#463a31" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M23 85 C 32 80 52 80 61 85 C 55 93 29 93 23 85 Z" fill="#c98a5e" stroke="#463a31" stroke-width="4" stroke-linejoin="round"/>
+                <rect x="32" y="42" width="20" height="44" rx="7" fill="#fffdf4" stroke="#463a31" stroke-width="5"/>
+                <path d="M35 56 H49 M35 68 H49 M35 78 H49" stroke="#ff98c9" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M42 38 V 44" stroke="#463a31" stroke-width="4" stroke-linecap="round"/>
+                <path d="M42 4 C 55 19 52 32 42 38 C 32 32 29 19 42 4 Z" fill="#ffe38a" stroke="#463a31" stroke-width="5" stroke-linejoin="round"/>
+            </symbol>
+            <symbol id="sym-note" viewBox="0 0 104 76">
+                <rect x="8" y="10" width="88" height="56" rx="9" fill="#fffdf4" stroke="#463a31" stroke-width="5"/>
+                <path d="M10 15 L52 43 L94 15 L94 18 L52 47 L10 18 Z" fill="#ffdce9"/>
+                <path d="M10 15 L52 43 L94 15" fill="none" stroke="#463a31" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+                <path d="M24 58 H42 M62 58 H80" stroke="#9fc6ea" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="52" cy="44" r="9" fill="#ff98c9" stroke="#463a31" stroke-width="4"/>
+            </symbol>
+            <symbol id="sym-check" viewBox="0 0 24 24">
+                <path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <button id="music" class="music" type="button" aria-label="Nhạc sinh nhật" aria-pressed="false" title="Bật nhạc sinh nhật">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M10 7Q10 5 12 5L26 2Q28 2 28 4V21C28 28 17 30 17 24Q17 19 25 19V10L13 13V24C13 31 2 33 2 27Q2 22 10 22Z"/></svg>
+    </button>
+
+    <main>
+
+        <!-- ==================================================================
+             SCENE 1 — birthday cake and invitation
+        ================================================================== -->
+        <section class="scene s1" id="s1" aria-labelledby="s1Title">
+            <div class="stage">
+
+                <div class="night" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="canvas s1-canvas">
+                    <header class="s1-head">
+                        <h1 id="s1Title"><img src="assets/scene/lettering.svg" alt="Happy Birthday"></h1>
+                        <p class="dedication">
+                            <strong class="js-name">Gấu Trúc</strong>
+                            <img src="assets/scene/panda.svg" alt="">
+                        </p>
+                    </header>
+                    <div class="s1-art">
+                        <button class="char char--chiikawa s1-chiikawa" type="button" aria-label="Chọc Chiikawa">
+                            <img src="assets/characters/chiikawa.png" alt="">
+                            <i class="blink" aria-hidden="true"></i>
+                            <i class="char__alt char__alt--fly"></i>
+                            <svg class="hat" viewBox="0 0 100 116" stroke="#4c3035" stroke-width="5" stroke-linejoin="round">
+                                <path fill="currentColor" d="M50 13L91 98Q50 116 9 98Z"/>
+                                <path fill="#fff7e3" stroke="none" d="M35 50L58 37 64 50 25 72ZM16 92L70 62 76 74 28 101 13 96Z"/>
+                                <circle cx="50" cy="15" r="12" fill="#ffda60"/>
+                                <path d="M12 96Q50 111 88 96" fill="none" stroke-width="15" stroke-linecap="round"/>
+                                <path d="M12 96Q50 111 88 96" fill="none" stroke="#ffdf75" stroke-width="7" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <button id="cake" type="button" aria-label="Thổi nến" title="Thổi nến">
+                            <img src="assets/scene/berry-cake.svg" alt="">
+                            <svg class="smoke" viewBox="0 0 100 60" aria-hidden="true">
+                                <path d="M27 56 C38 40 12 37 22 24 S34 15 23 3"/>
+                                <path d="M50 50 C39 37 61 31 50 20 S38 10 46 1"/>
+                                <path d="M73 56 C83 40 61 38 74 26 S86 15 76 4"/>
+                            </svg>
+                            <svg class="wish-star" aria-hidden="true" viewBox="0 0 64 64">
+                                <path d="M22 19Q32-10 42 19Q76 18 49 38Q58 70 32 52Q5 70 15 38Q-12 18 22 19Z" stroke="#533439" stroke-width="4" fill="#ffe875"/>
+                                <path d="M25 29v4m14-4v4m-10 3q3 4 6 0" stroke="#51343d" stroke-width="3" stroke-linecap="round" fill="none"/>
+                            </svg>
+                            <span class="flame"></span><span class="flame"></span><span class="flame"></span>
+                        </button>
+                        <button class="char char--hachiware s1-hach" type="button" aria-label="Chọc Hachiware">
+                            <img src="assets/characters/hachiware.png" alt="">
+                            <i class="blink" aria-hidden="true"></i>
+                            <i class="char__alt char__alt--happy"></i>
+                            <svg class="hat" viewBox="0 0 100 116" stroke="#4c3035" stroke-width="5" stroke-linejoin="round">
+                                <path fill="currentColor" d="M50 13L91 98Q50 116 9 98Z"/>
+                                <path fill="#fff7e3" stroke="none" d="M35 50L58 37 64 50 25 72ZM16 92L70 62 76 74 28 101 13 96Z"/>
+                                <circle cx="50" cy="15" r="12" fill="#ffda60"/>
+                                <path d="M12 96Q50 111 88 96" fill="none" stroke-width="15" stroke-linecap="round"/>
+                                <path d="M12 96Q50 111 88 96" fill="none" stroke="#ffdf75" stroke-width="7" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="invitation">
+                        <p id="tease" aria-live="polite">Thổi nến đi. Bấm vô cái bánh á.</p>
+                        <button class="btn unwrap" id="s1Box" type="button" aria-controls="s2">
+                            Big Bro, quà đâu?
+                            <svg id="giftS1" aria-hidden="true" viewBox="0 0 42 24" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 14Q16 10 38 12M28 3l11 9-12 9"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             SCENE 2 — pick up the three decorations
+        ================================================================== -->
+        <section class="scene s2" id="s2" aria-labelledby="s2Title">
+            <div class="stage">
+
+                <div class="canvas s2-canvas">
+                    <div class="s2-top">
+                        <header class="scene-head s2-head">
+                            <h2 id="s2Title">Ờ ha. Quên gói.</h2>
+                            <p class="lede">Gấu Trúc lấy giùm Big Bro ba món này cái.</p>
+                        </header>
+
+                        <!-- small integrated 3-item indicator -->
+                        <div class="collect" id="collect" role="status" aria-live="polite" aria-label="Đã gom 0 trên 3 món">
+                            <span class="collect__label">Đã gom <b id="collectCount">0/3</b></span>
+                            <ul class="collect__list">
+                                <li class="collect__item collect__item--ribbon" data-item="ribbon">
+                                    <span class="collect__ico"><svg viewBox="0 0 100 76" aria-hidden="true"><use href="#sym-bow"/></svg><svg class="collect__tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#sym-check"/></svg></span>
+                                    <span class="collect__name">Nơ</span>
+                                </li>
+                                <li class="collect__item collect__item--candle" data-item="candle">
+                                    <span class="collect__ico"><svg viewBox="0 0 84 126" aria-hidden="true"><use href="#sym-candle"/></svg><svg class="collect__tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#sym-check"/></svg></span>
+                                    <span class="collect__name">Nến</span>
+                                </li>
+                                <li class="collect__item collect__item--note" data-item="note">
+                                    <span class="collect__ico"><svg viewBox="0 0 104 76" aria-hidden="true"><use href="#sym-note"/></svg><svg class="collect__tick" viewBox="0 0 24 24" aria-hidden="true"><use href="#sym-check"/></svg></span>
+                                    <span class="collect__name">Thiệp</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="s2-art">
+                        <!-- station 1: Momonga — the ribbon is tied around her tail -->
+                        <article class="station station--momonga" data-station="ribbon">
+                            <p class="st-say" data-miss="Mượn nơ xíu nhé?" data-thank="Ủa, lấy luôn hả?">Mượn nơ xíu nhé?</p>
+                            <div class="station__scene">
+                                <span class="ground-shadow" aria-hidden="true"></span>
+                                <div class="char char--momonga" aria-hidden="true">
+                                    <img src="assets/characters/momonga.png" alt="">
+                                    <i class="char__alt char__alt--flop"></i>
+                                </div>
+                                <button class="pick pick--ribbon" type="button" data-item="ribbon"
+                                    aria-label="Lấy chiếc nơ từ Momonga">
+                                    <span class="pick__art" aria-hidden="true"><svg viewBox="0 0 100 76"><use href="#sym-bow"/></svg></span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- station 2: Kurimanju — the candle stands on a little pudding by his cup -->
+                        <article class="station station--kurimanju" data-station="candle">
+                            <p class="st-say" data-miss="Nến ở đây này." data-thank="Bánh để Big Bro lo.">Nến ở đây này.</p>
+                            <div class="station__scene">
+                                <span class="ground-shadow" aria-hidden="true"></span>
+                                <div class="char char--kurimanju" aria-hidden="true">
+                                    <img src="assets/characters/kurimanju.png" alt="">
+                                    <i class="char__alt char__alt--snack"></i>
+                                </div>
+                                <button class="pick pick--candle" type="button" data-item="candle"
+                                    aria-label="Lấy cây nến từ Kurimanju">
+                                    <span class="pick__art" aria-hidden="true"><svg viewBox="0 0 84 126"><use href="#sym-candle"/></svg></span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- station 3: Raccoon — the birthday note is tucked into his scarf -->
+                        <article class="station station--raccoon" data-station="note">
+                            <p class="st-say" data-miss="Phong bì hơi dày…" data-thank="Tại gấp thư làm tám.">Phong bì hơi dày…</p>
+                            <div class="station__scene">
+                                <span class="ground-shadow" aria-hidden="true"></span>
+                                <div class="char char--raccoon" aria-hidden="true">
+                                    <img src="assets/characters/racco.png" alt="">
+                                    <i class="char__alt char__alt--dance"></i>
+                                </div>
+                                <button class="pick pick--note" type="button" data-item="note"
+                                    aria-label="Lấy tấm thiệp từ Raccoon">
+                                    <span class="pick__art" aria-hidden="true"><svg viewBox="0 0 104 76"><use href="#sym-note"/></svg></span>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             SCENE 3 — group finale: the gift is complete
+        ================================================================== -->
+        <section class="scene s3" id="s3" aria-labelledby="s3Title">
+            <div class="stage">
+
+                <div class="canvas s3-canvas">
+                    <div class="s3-art">
+                        <header class="scene-head s3-head">
+                            <h2 id="s3Title">Tự gói, tự mở luôn nha.</h2>
+                        </header>
+
+                        <div class="s3-lineup">
+                            <p class="say s3-say">Big Bro phụ nhìn.<i aria-hidden="true"></i></p>
+
+                            <div class="char char--momonga s3-char s3-momonga" aria-hidden="true">
+                                <img src="assets/characters/momonga.png" alt="">
+                            </div>
+                            <div class="char char--raccoon s3-char s3-racco" aria-hidden="true">
+                                <img src="assets/characters/racco.png" alt="">
+                            </div>
+                            <div class="char char--chiikawa s3-char s3-chiikawa" aria-hidden="true">
+                                <img src="assets/characters/chiikawa.png" alt="">
+                                <i class="char__alt char__alt--fly"></i>
+                            </div>
+
+                            <div class="s3-gift">
+                                <div class="giftbox giftbox--full is-idle" id="giftS3" aria-hidden="true">
+                                    <span class="giftbox__body"></span>
+                                    <span class="giftbox__lid">
+                                        <span class="giftbox__candle"><svg viewBox="0 0 84 126"><use href="#sym-candle"/></svg></span>
+                                        <span class="giftbox__bow"><svg viewBox="0 0 100 76"><use href="#sym-bow"/></svg></span>
+                                    </span>
+                                    <span class="giftbox__note"><svg viewBox="0 0 104 76"><use href="#sym-note"/></svg></span>
+                                    <span class="giftbox__tag"><span class="js-name">Gấu Trúc</span></span>
+                                </div>
+                            </div>
+
+                            <div class="char char--hachiware s3-char s3-hachiware" aria-hidden="true">
+                                <img src="assets/characters/hachiware.png" alt="">
+                                <i class="char__alt char__alt--happy"></i>
+                            </div>
+                            <div class="char char--usagi s3-char s3-usagi" aria-hidden="true">
+                                <img src="assets/characters/usagi.png" alt="">
+                                <i class="char__alt char__alt--throw"></i>
+                            </div>
+                            <div class="char char--kurimanju s3-char s3-kurimanju" aria-hidden="true">
+                                <img src="assets/characters/kurimanju.png" alt="">
+                            </div>
+                        </div>
+
+                        <div class="s3-openwrap" id="openWrap">
+                            <button class="btn btn--open" id="btnOpen" type="button" disabled>Mở quà</button>
+                            <p class="hint s3-hint" id="openHint">Đang buộc nơ…</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- restrained page-turn reveal -->
+        <div class="sheet" id="sheet" aria-hidden="true"></div>
+        <div class="open-note" id="openNote" aria-hidden="true"><span><img src="assets/scene/panda.svg" alt=""></span></div>
+
+        <!-- ==================================================================
+             KEEPSAKE — editorial photo page (locked until the story is done)
+        ================================================================== -->
+        <section class="keepsake is-locked" id="keepsake" aria-labelledby="wallTab" inert aria-hidden="true">
+            <div class="board-page">
+                <header class="greet">
+                    <img class="greet__flags" src="assets/scene/card-flags.svg" alt="">
+                    <h2 class="greet__title">
+                        <span class="greet__kicker" id="kicker">Chúc mừng sinh nhật,</span>
+                        <span class="greet__name"><span class="js-name">Cúc Gấu Trúc</span>!</span>
+                    </h2>
+                    <div class="greet__msg" id="msg"></div>
+                    <p class="greet__sign">— Big Bro</p>
+                    <div class="crew" aria-hidden="true">
+                        <div class="crew-slot crew-slot--chiikawa">
+                            <img src="assets/characters/chiikawa.png" alt="">
+                            <i class="crew-alt"></i>
+                        </div>
+                        <div class="crew-slot crew-slot--hachiware">
+                            <img src="assets/characters/hachiware.png" alt="">
+                            <i class="crew-alt"></i>
+                        </div>
+                        <div class="crew-slot crew-slot--usagi">
+                            <img src="assets/characters/usagi.png" alt="">
+                            <i class="crew-alt"></i>
+                        </div>
+                    </div>
+
+                    <button type="button" id="seePhotos" class="see-photos" aria-controls="photos">Xem album ↓</button>
+                </header>
+
+                <div class="scrapbook">
+                <div class="wall__tab" id="wallTab">Ba giai đoạn bấm link Big Bro gửi</div>
+                <div class="photos" id="photos" aria-label="Ảnh kỷ niệm và phiếu quà bí mật">
+                    <button class="pol pol--1" type="button" title="Bấm để xem ảnh">
+                        <span class="pol__mat"><img class="pol__img" alt="Kỷ niệm 01"></span>
+                        <span class="pol__cap"><span>01</span></span>
+                    </button>
+                    <button class="pol pol--2" type="button" title="Bấm để xem ảnh">
+                        <span class="pol__mat"><img class="pol__img" alt=""></span>
+                        <span class="pol__cap"><span>02</span></span>
+                    </button>
+                    <button class="pol pol--3" type="button" title="Bấm để xem ảnh">
+                        <span class="pol__mat"><img class="pol__img" alt=""></span>
+                        <span class="pol__cap"><span>03</span></span>
+                    </button>
+                    <button class="pol pol--4" type="button" title="Bấm để xem ảnh">
+                        <span class="pol__mat"><img class="pol__img" alt="Kỷ niệm 04"></span>
+                        <span class="pol__cap"><span>04</span></span>
+                    </button>
+                    <button class="pol pol--5" type="button" title="Bấm để xem ảnh">
+                        <span class="pol__mat"><img class="pol__img" alt=""></span>
+                        <span class="pol__cap"><span>05</span></span>
+                    </button>
+                    <button class="pol pol--6" type="button" title="Bấm để xem ảnh">
+                        <span class="pol__mat"><img class="pol__img" alt="Gấu Trúc cầm bó hoa hồng"></span>
+                        <span class="pol__cap"><span>06</span></span>
+                    </button>
+                </div>
+                </div>
+                <button class="replay" id="replay" type="button" aria-label="Xem lại từ đầu"><i aria-hidden="true"></i>Xem lại từ đầu</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- lightbox -->
+    <div class="dialog" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerCapText">
+        <div class="dialog__backdrop"></div>
+        <figure class="dialog__frame">
+            <button class="dialog__close" id="viewerClose" type="button" aria-label="Đóng ảnh">×</button>
+            <button class="dialog__nav dialog__nav--prev" id="viewerPrev" type="button" aria-label="Ảnh trước">‹</button>
+            <button class="dialog__nav dialog__nav--next" id="viewerNext" type="button" aria-label="Ảnh sau">›</button>
+            <img class="dialog__img" id="viewerImg" alt="">
+            <figcaption class="dialog__cap"><span id="viewerCapText"></span></figcaption>
+        </figure>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/party.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/intro.js"></script>
+</body>
+
+</html>

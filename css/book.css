@@ -1,0 +1,62 @@
+/* Cake spread. Eyelids are aligned with the two local character drawings. */
+.s1-art button.char {
+  pointer-events: auto;
+  transform-origin: 50% 97%;
+  touch-action: manipulation;
+  border-radius: 45%;
+}
+.s1-art button.char > img { animation: none; }
+.s1-art button.char:not(.is-react,.is-happy,.is-fly) {
+  animation: lean var(--br,4.4s) ease-in-out var(--bd,0s) infinite;
+}
+.s1-hach { --lean: 3deg; }
+@keyframes lean {
+  0%, 58%, 100% { transform: none; }
+  78% { transform: rotate(var(--lean,-4deg)) translateY(-1.3%); }
+}
+.blink { position: absolute; inset: 0; opacity: 0; animation: lids 4.7s steps(1) infinite; }
+.blink::before, .blink::after {
+  content: ''; position: absolute; left: 28%; top: 30%; width: 14%; height: 13%;
+  border-radius: 50%; background: radial-gradient(ellipse 46% 10% at 50% 56%, #402420 80%, transparent 100%), #fcf8f7;
+}
+.blink::after { left: 58%; }
+.s1-hach .blink { animation-delay: -1.8s; animation-duration: 5.1s; }
+.s1-hach .blink::before, .s1-hach .blink::after { top: 33.6%; left: 27.8%; }
+.s1-hach .blink::after { left: 57.6%; }
+@keyframes lids { 0%,65%,71%,100% { opacity:0; } 62%,69% { opacity:1; } }
+.char:is(.is-fly,.is-happy,.is-react) .blink { display:none; }
+.smoke {
+  pointer-events: none; position: absolute; width: 100%; left: 0; top: -42%; height: auto;
+  stroke: #726079; stroke-width: 1.65; stroke-linecap: round; fill: none;
+}
+.smoke path { opacity: 0; stroke-dasharray: 26 90; }
+.is-out .smoke path { animation: wisp 1.26s ease-out .08s; }
+.is-out .smoke path:nth-child(2) { animation-delay: .19s; }
+.is-out .smoke path:last-child { animation-delay: .13s; }
+@keyframes wisp {
+  0% { opacity: 0; stroke-dashoffset: 26; }
+  24% { opacity: .75; }
+  100% { opacity: 0; stroke-dashoffset: -65; transform: translateX(6px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* A sheet crosses the viewport. The underlying scene changes at full coverage. */
+  body::after, .sheet {
+    background: linear-gradient(90deg, #71576025, transparent 4%, transparent 89%, #b79c7340 96%, #fffef4 99%, #55312855),
+      radial-gradient(#6e485327 1px, transparent 1.3px) 0 0/6px 6px, #fffbec;
+    border-right: 2px solid #4e3733; box-shadow: 12px 0 24px #43292129;
+  }
+  body::after {
+    opacity: 1; inset: 0 -5vw; transform: translateX(-108%) skewX(-4deg);
+    transition: transform .34s cubic-bezier(.63,.05,.86,.65);
+  }
+  body.turning::after { transform: translateX(0); transition: transform .29s cubic-bezier(.16,.5,.34,1); }
+  body.turning .scene.is-leaving .canvas { transform: perspective(1300px) rotateY(-9deg) translateX(5%); }
+  .sheet.is-open { animation: flip-in .47s cubic-bezier(.17,.53,.44,1) both; }
+  .sheet.is-open.is-fade { animation: flip-away .36s ease-in forwards; opacity: 1; }
+  @keyframes flip-in { from { transform: translateX(-108%) skewX(-5deg); } to { transform: none; } }
+  @keyframes flip-away { to { transform: translateX(112%) skewX(4deg); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blink, .smoke { display: none; }
+  .s1-art button.char { animation: none !important; }
+}

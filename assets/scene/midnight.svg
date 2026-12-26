@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="mask" cx=".52" cy=".43" r=".51">
+      <stop stop-color="#e4dfd4"/><stop offset=".42" stop-color="#a3a19b"/>
+      <stop offset=".71" stop-color="#62615f"/><stop offset=".89" stop-color="#252325"/><stop offset="1" stop-color="#020203"/>
+    </radialGradient>
+    <radialGradient id="socket">
+      <stop offset=".63" stop-color="#000"/><stop offset=".79" stop-color="#060507"/>
+      <stop offset=".92" stop-color="#201f20"/><stop offset="1" stop-color="#333033" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eye">
+      <stop offset=".46" stop-color="#ffffee"/><stop offset=".8" stop-color="#dfdfd7"/><stop offset="1" stop-color="#716861"/>
+    </radialGradient>
+    <linearGradient id="tooth" x2="0" y2="1">
+      <stop stop-color="#161415"/><stop offset=".65" stop-color="#c5c2b0"/><stop offset="1" stop-color="#726b61"/>
+    </linearGradient>
+    <filter id="worn" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".048 .015" numOctaves="3" seed="17" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="19" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="dust">
+      <feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="patch">
+      <ellipse rx="160" ry="203" fill="url(#socket)" transform="rotate(26)"/>
+      <path fill="#030305" d="M-133 10Q-99-115 36-134C156-140 128-29 82 90Q35 201-119 153C-172 138-167 87-133 10"/>
+      <path stroke="#070609" fill="none" stroke-linecap="round" stroke-width="5" d="M-119-36Q-29-175 76-133M-69 123l-23 81m38-76-9 59M51 90l-17 98M-52-122Q55-199 110-90M120-61q13 57-35 126"/>
+    </g>
+    <g id="stare">
+      <path d="M-76 4C-68-80 57-89 71-5 70 70-42 98-76 4Z" fill="url(#eye)"/>
+      <path fill="none" stroke="#afa9a3" stroke-width="2" d="M-79 3Q-63-79 29-64M-60 45Q20 106 71 21M-16 78Q29 79 63 48"/>
+      <circle r="27" fill="#100c0e" stroke="#5d413c" stroke-width="4"/>
+      <circle r="17" fill="#020203" stroke="#a22c24" stroke-width="3"/>
+      <circle r="5" fill="#ff422e"/><circle cx="-11" cy="-13" r="4" fill="#fff"/>
+      <path d="M-71 4l28 7-12 2 20 9M67-10L47-1l-9-3m11 2 11 7M-12-62l-6 16 7 10" stroke="#703427" stroke-width="1.7" opacity=".8" fill="none"/>
+    </g>
+  </defs>
+  <rect width="800" height="800" fill="#020203"/>
+  <g filter="url(#worn)">
+    <path fill="url(#mask)" d="M47 387C26-30 756-83 766 343Q783 682 400 740 54 683 47 387Z"/>
+    <use href="#patch" transform="translate(220 340)"/>
+    <use href="#patch" transform="translate(583 326) scale(-1 1.02) rotate(7)"/>
+    <path fill="#070507" d="M357 418Q375 388 449 408Q470 423 407 452Q375 450 357 418"/>
+    <path fill="#030203" d="M149 438Q393 605 665 411C552 696 292 715 149 438Z"/>
+    <path fill="url(#tooth)" stroke="#080709" stroke-width="3" d="M185 465l42 19 26 47-38-23Zm44 21 40 15 23 54-39-22Zm44 15 35 9 19 57-35-14Zm39 11 42 7 8 61-34-9Zm44 7 47 1-1 63-38-4Zm49 2 40-3-6 63-35 3Zm43-4 39-8-14 64-31 6Zm42-9 37-11-17 60-34 14Zm40-12 37-16-26 62-29 13Zm40-16 40-22-32 57-34 25Z"/>
+    <path fill="#ada79c" stroke="#111" stroke-width="3" d="M280 568l28 13 6 13-37-18Zm31 15 24 9 8 17-29-12Zm27 9 30 3 4 24-26-8Zm33 5 29 1 2 23-27-1Zm32 0 29-3-2 24-26 4Zm33-4 32-8-9 24-26 8Zm34-9 28-10-14 22-23 11Zm33-12 25-13-19 23-22 12Z"/>
+    <use href="#stare" transform="translate(242 301) rotate(-9)"/>
+    <use href="#stare" transform="translate(557 294) scale(-1.09 1.1) rotate(-5)"/>
+  </g>
+  <rect width="800" height="800" filter="url(#dust)" opacity=".18" style="mix-blend-mode:overlay"/>
+</svg>

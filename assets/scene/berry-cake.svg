@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" fill="none" stroke="#522e3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="berry">
+      <path fill="#ff5f78" d="M-27 5C-27-21-12-24 0-20 18-27 31-12 26 9 22 25 11 34 1 34-10 34-26 21-27 5Z"/>
+      <path fill="#99cf86" stroke-width="4" d="M-1-21Q-21-37-20-23L-13-19Q-39-7-17-7L-7-10Q-5 12 6-10Q31-3 19-16L12-19Q26-34 7-28Z"/>
+      <path stroke="#fff0b2" stroke-width="3.5" d="M-13 2l1 3m12 7 1 3M13 1l-1 3M-9 18l2 2M10 20l1-2"/>
+      <path stroke="#ffa9ac" d="M-20-2l-1 5"/>
+    </g>
+    <g id="cream">
+      <path fill="#fffdf4" stroke-width="4" d="M-29 8Q-29-7-16-11-18-20-7-23 4-25 2-34 16-31 16-18 24-14 23-5 40 13 18 19Q9 26-2 22-27 27-29 8Z"/>
+      <path stroke="#ffdbbd" d="M-19 10Q-18 4-11 1M-8 13Q7 8 7-2M-6-12l6-3"/>
+    </g>
+    <g id="candle">
+      <rect x="-10" y="0" width="20" height="75" rx="5" fill="currentColor"/>
+      <path d="M-7 20L7 9M-7 40L7 29M-7 60L7 49" stroke="#fffdf0" stroke-width="6"/>
+      <path d="M0 0V-9" stroke-width="4"/>
+    </g>
+    <g id="heart"><path fill="#ff7791" stroke-width="4" d="M0 11C-31-8-6-21 0-9 6-21 31-8 0 11Z"/></g>
+  </defs>
+  <ellipse cx="180" cy="269" rx="168" ry="26" fill="#b2dffb"/>
+  <ellipse cx="180" cy="262" rx="168" ry="24" fill="#fcffff"/>
+  <path fill="#ff9daf" d="M38 137H322V245C322 287 38 287 38 245Z"/>
+  <path stroke="#ff7d99" stroke-width="10" d="M46 244C48 275 314 276 314 244"/>
+  <path fill="#fff0ce" d="M38 195C38 235 322 235 322 195V225C322 265 38 265 38 225Z" stroke-width="4"/>
+  <path fill="#fffaf1" d="M32 128Q30 145 34 175C38 196 66 203 74 180Q79 168 87 178L89 194C92 218 124 221 128 195Q131 183 140 191C153 209 167 198 172 192Q180 185 186 198C195 229 225 215 225 196Q226 182 236 189C251 203 269 194 269 181Q271 169 281 176C299 200 325 191 327 169L328 128Z"/>
+  <ellipse cx="180" cy="129" rx="148" ry="40" fill="#fffdf7"/>
+  <path stroke="#ffe2d8" stroke-width="8" d="M54 129Q66 158 182 156T305 128"/>
+  <use href="#candle" x="106" y="59" color="#78dae0" transform="rotate(-6 106 132)"/>
+  <use href="#candle" x="180" y="38" color="#ff87a6"/>
+  <use href="#candle" x="254" y="59" color="#b69dfd" transform="rotate(6 254 132)"/>
+  <use href="#cream" x="65" y="128" transform="rotate(-16 65 128)"/>
+  <use href="#cream" x="295" y="128" transform="rotate(14 295 128)"/>
+  <use href="#berry" x="100" y="126" transform="rotate(-15 100 126)"/>
+  <use href="#berry" x="260" y="126" transform="rotate(18 260 126)"/>
+  <use href="#cream" x="141" y="141"/>
+  <use href="#cream" x="219" y="141"/>
+  <use href="#berry" x="180" y="136" transform="rotate(8 180 136)"/>
+  <use href="#heart" x="73" y="224" transform="rotate(12 73 224)"/>
+  <use href="#heart" x="124" y="233"/>
+  <use href="#heart" x="180" y="236"/>
+  <use href="#heart" x="236" y="233"/>
+  <use href="#heart" x="287" y="224" transform="rotate(-12 287 224)"/>
+  <path stroke-width="6" stroke="#ff8da4" d="M61 161l4 4m41 25 6-4m94 11 3-5m77-30 4-5"/>
+  <path stroke="#9edbde" d="M49 174l3-4m51 7 2 3m51 6 4-4m95-9 5 3m46-2 3-2"/>
+</svg>

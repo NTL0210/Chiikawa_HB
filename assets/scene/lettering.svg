@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 210">
+  <defs>
+    <g id="berry" stroke="#673932" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#fa6760" d="M1 1C-16-6-27 7-22 24c4 13 15 26 23 26s23-19 23-33C24 3 15-4 1 1Z"/>
+      <path fill="#8cbd86" d="M2-4c-11-10-18-6-12 2-16-4-20 9 1 8-9 10-2 14 9 2 10 13 18 9 10-2C34 8 21-5 9-2c5-10-1-11-7-2Z"/>
+      <path fill="none" stroke="#ffe9a9" stroke-width="3.5" d="M-14 15l1 3M-5 22l1 3M9 19l-1 3M15 12l-1 3M-9 31l2 3M6 31l-1 3M0 40v1"/>
+    </g>
+    <path id="star" d="M0-18Q2-3 12 0 3 2 0 18-2 4-12 0-2-3 0-18Z" fill="#ffd264" stroke="#8b542e" stroke-width="2.4" stroke-linejoin="round"/>
+    <g id="paint" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- HAPPY -->
+      <path d="M109 36q2 22 10 58m26-68q-1 19 9 60m-42-21q20-7 36-9"/>
+      <path d="M176 81Q179 40 186 23c3-7 6-9 11 0q12 23 21 54m-40-20q13-5 32-5"/>
+      <path d="M238 15Q236 51 240 75M237 17C286-3 288 55 239 49"/>
+      <path d="M298 18Q293 47 291 78m7-58c21-9 40 3 36 19-3 12-16 17-39 12"/>
+      <path d="M361 29Q364 44 372 61 385 50 398 33m-26 28-5 30"/>
+      <!-- BIRTHDAY -->
+      <path d="M27 139Q34 163 40 196M27 140c19-16 38-9 35 5-1 9-11 15-25 19 28-12 42-2 37 12-4 11-17 16-33 20"/>
+      <path d="M96 121l11 63m-23-59 24-6M94 187l25-5"/>
+      <path d="M132 117Q136 142 141 176m-9-59c16-13 40-10 39 7-1 12-14 20-33 22m11-2 34 25"/>
+      <path d="M193 108q20-2 43-2m-21 1 1 61"/>
+      <path d="M259 107q-2 33-1 62m37-60q-4 27-4 63m-34-37q16-2 34 2"/>
+      <path d="M324 114Q320 134 314 174M324 114c51 0 43 72-9 60"/>
+      <path d="M368 180q13-35 30-55c5-6 8-3 9 5 2 18 1 41 0 58m-29-30q17 2 29 6"/>
+      <path d="M432 137q4 16 8 34m0 0 30-21m-30 21-9 29"/>
+    </g>
+  </defs>
+  <use href="#paint" stroke="#f5a18b" stroke-width="13" y="3"/>
+  <use href="#paint" stroke="#d84239" stroke-width="12"/>
+  <use href="#berry" transform="translate(42 66) rotate(-23) scale(.89)"/>
+  <use href="#berry" transform="translate(448 67) rotate(21) scale(.86)"/>
+  <use href="#star" transform="translate(67 30) rotate(-8) scale(.9)"/>
+  <use href="#star" transform="translate(403 92) rotate(9) scale(.73)"/>
+  <g stroke="#69a4b4" fill="none" stroke-linecap="round" stroke-width="5">
+    <path d="M87 84l2 9m-18 20-10 3m15-14-11-6M413 43l5-11m4 18 13-8m-4 16 7-1"/>
+  </g>
+</svg>
