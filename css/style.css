@@ -209,58 +209,32 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
 /* ==========================================================================
    THE GIFT BOX — flat paper prop (bare in S1, complete in S3)
    ========================================================================== */
-.giftbox { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; }
-.giftbox__body {
-  position: absolute; left: 13%; right: 13%; bottom: 4%; height: 57%;
-  background: var(--pink-pale); border: 4px solid var(--ink); border-radius: 10px 10px 12px 12px;
-}
-.giftbox__body::before {
-  content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 17%;
-  translate: -50% 0; background: var(--yellow); border-left: 3px solid var(--ink); border-right: 3px solid var(--ink);
-}
+.giftbox { position: relative; width: 100%; aspect-ratio: 1; container-type: inline-size; }
+.giftbox svg { display: block; width: 100%; height: auto; }
+.giftbox__body, .giftbox__lid { position: absolute; inset: 0; }
 .giftbox__lid {
-  position: absolute; left: 6%; right: 6%; top: 30%; height: 17%; z-index: 2;
-  background: var(--yellow); border: 4px solid var(--ink); border-radius: 12px 12px 8px 8px;
-  transform-origin: 12% 100%;
-  transition: transform .5s cubic-bezier(.3, 1.35, .45, 1);
+  z-index: 2; transform-origin: 20% 52%;
+  transition: transform .52s cubic-bezier(.24,1.15,.48,1);
 }
-.giftbox__lid::before {
-  content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 13%;
-  translate: -50% 0; background: var(--pink); border-left: 3px solid var(--ink); border-right: 3px solid var(--ink);
+.giftbox__bow, .giftbox__candle, .giftbox__note {
+  position: absolute; opacity: 0; transform-origin: 50% 95%;
+  transform: translateY(-16%) scale(.65);
+  transition: opacity .22s ease, transform .42s cubic-bezier(.3,1.48,.48,1);
 }
+.giftbox__bow { left: 28%; top: 17%; width: 47%; }
+.giftbox__candle { left: 11%; top: 5%; width: 20%; }
+.giftbox__note { left: 53%; top: 51%; width: 34%; z-index: 3; }
+.giftbox.is-deco1 .giftbox__bow { opacity: 1; transform: rotate(-4deg); }
+.giftbox.is-deco2 .giftbox__candle { opacity: 1; transform: rotate(-8deg); }
+.giftbox.is-deco3 .giftbox__note { opacity: 1; transform: rotate(10deg); }
+.giftbox.is-open .giftbox__lid { transform: translate(-7%, -29%) rotate(-13deg); }
+.giftbox.is-open .giftbox__note { transform: translate(-44%, -156%) rotate(6deg) scale(1.2); }
 .giftbox__tag {
-  position: absolute; left: 54%; bottom: 12%; z-index: 3;
-  padding: 1px 9px 2px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 6px;
-  font-weight: 800; font-size: clamp(11px, 1.1vw, 14px); white-space: nowrap; color: var(--ink);
-  transform: rotate(3deg); line-height: 1.35;
+  position: absolute; left: 14%; bottom: 13%; rotate: -7deg;
+  padding: .12em .6em; background: #fffdf1; border: .23em solid #502c25; border-radius: 30% 9% 10% 32% / 52% 21% 20% 47%;
+  font-size: 7.45cqw; line-height: 1.2; font-weight: 800; white-space: nowrap;
 }
-/* the three collected pieces — only on the complete box */
-.giftbox--full .giftbox__bow, .giftbox--full .giftbox__candle, .giftbox--full .giftbox__note {
-  opacity: 0; transition: opacity .28s ease, transform .42s cubic-bezier(.3, 1.5, .5, 1);
-}
-.giftbox__bow {
-  position: absolute; left: 55%; top: 8%; width: 42%; z-index: 4;
-  transform: translateY(8px) scale(.7); transform-origin: 50% 100%;
-}
-.giftbox__bow svg, .giftbox__candle svg, .giftbox__note svg { display: block; width: 100%; height: auto; }
-.giftbox__candle {
-  position: absolute; left: 14%; top: 3%; width: 17%; z-index: 4;
-  transform: translateY(8px) scale(.7); transform-origin: 50% 100%;
-}
-.giftbox__note {
-  position: absolute; left: 54%; top: 56%; width: 33%; z-index: 5;
-  transform: translateY(6px) rotate(14deg) scale(.8); transform-origin: 20% 50%;
-}
-.giftbox.is-deco1 .giftbox__bow { opacity: 1; transform: none; }
-.giftbox.is-deco2 .giftbox__candle { opacity: 1; transform: none; }
-.giftbox.is-deco3 .giftbox__note { opacity: 1; transform: rotate(9deg); }
-.giftbox.is-open .giftbox__lid { transform: translate(-6%, -95%) rotate(-14deg); }
-.giftbox.is-open .giftbox__note { transform: translate(-37%, -185%) rotate(13deg); }
-.giftbox--full .giftbox__tag {
-  left: 50%; translate: -50% 0; bottom: 7%; font-size: clamp(11px, 1.25vw, 15px);
-}
-.s3-gift .giftbox__note { top: 46%; left: 53%; width: 31%; }
-.s3 .giftbox__note svg { filter: drop-shadow(0 2px 0 #ab626b36); }
+.giftbox__tag::before { content: ''; display: inline-block; width: .36em; height: .36em; border-radius: 50%; background: #bd6e50; margin: 0 .4em .1em 0; }
 
 /* ==========================================================================
    SCENE 1 — the surprise gift
@@ -393,7 +367,7 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
   background: var(--paper-warm); border: 2px solid rgba(70, 58, 49, .22); border-radius: 14px;
   transition: background .25s ease, border-color .25s ease, transform .25s ease;
 }
-.collect__ico { position: relative; display: grid; place-items: center; width: 26px; height: 26px; opacity: .5; transition: opacity .25s ease; }
+.collect__ico { position: relative; display: grid; place-items: center; width: 26px; height: 26px; opacity: .8; transition: opacity .25s ease; }
 .collect__ico > svg:first-child { width: 100%; height: 100%; }
 .collect__tick {
   position: absolute; right: -7px; bottom: -5px; width: 15px; height: 15px; padding: 2px;
@@ -454,41 +428,29 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
 .pick__art {
   display: block; width: 100%; height: 100%;
   transition: transform .2s cubic-bezier(.3, 1.5, .5, 1);
-  filter: drop-shadow(0 3px 0 rgba(70, 58, 49, .16));
+  filter: drop-shadow(0 2px 0 #64332029);
 }
 .pick__art svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .pick:hover .pick__art, .pick:focus-visible .pick__art { transform: translateY(-4px) scale(1.07) rotate(-3deg); }
 .pick:active .pick__art { transform: scale(.94); }
 .pick.is-taken { opacity: 0; transform: translateY(-10px) scale(.75); pointer-events: none; visibility: hidden; }
 
-/* 1 — ribbon tied around Momonga's tail */
-.pick--ribbon { left: 57%; top: 21%; width: 28%; aspect-ratio: 100 / 76; }
-.pick--ribbon::before {
-  content: ''; position: absolute; left: 22%; top: 34%; width: 56%; height: 34%; z-index: -1;
-  background: var(--pink); border: 3px solid var(--ink); border-radius: 10px;
-  transform: rotate(9deg);
-}
-.pick--ribbon .pick__art { padding: 0 2%; }
-/* 2 — candle on a little pudding beside Kurimanju's cup */
-.pick--candle { left: 65%; bottom: 6.5%; width: 27%; height: 52%; }
-.pick--candle::before {
-  content: ''; position: absolute; left: 3%; right: 3%; bottom: 0; height: 53%;
-  background: var(--yellow-deep); border: 3px solid var(--ink); border-top: 8px solid var(--caramel);
-  border-radius: 12px 12px 44% 44% / 10px 10px 58% 58%;
-}
-.pick--candle .pick__art { position: absolute; left: 50%; top: 1%; width: 44%; aspect-ratio: 84 / 126; translate: -50% 0; }
-/* 3 — birthday note tucked into Raccoon's scarf */
-.pick--note { left: 55.5%; top: 49%; width: 26%; aspect-ratio: 104 / 76; transform: rotate(8deg); }
+/* Place the collectibles on the tail, beside the cup and on the scarf. */
+.pick--ribbon { left: 56%; top: 19%; width: 32%; aspect-ratio: 100 / 76; rotate: 10deg; }
+.pick--candle { left: 67%; bottom: 7%; width: 25%; aspect-ratio: 84 / 126; rotate: 7deg; }
+.pick--note { left: 54%; top: 48%; width: 29%; aspect-ratio: 104 / 76; rotate: 9deg; }
 .pick--note:hover .pick__art, .pick--note:focus-visible .pick__art { transform: translateY(-4px) scale(1.07) rotate(-2deg); }
 
 /* ==========================================================================
    SCENE 3 — the whole crew + the finished gift
    ========================================================================== */
-.s3-canvas { aspect-ratio: 1180 / 720; }
+.s3 .stage { grid-template-columns: minmax(0, 1fr); }
+.s3-canvas { aspect-ratio: 1180 / 720; min-width: 0; }
 .s3-art { position: absolute; inset: 0; }
 .s3-head { position: absolute; left: 6%; right: 6%; top: 4.5%; z-index: 5; text-align: center; }
 .s3-lineup { position: absolute; inset: 0; }
-.s3-say { left: 33%; bottom: 40.5%; text-align: left; }
+.s3-say { right: 61.5%; bottom: 49%; text-align: left; transition: opacity .14s; }
+.s3-lineup:has(.giftbox.is-open) .s3-say { opacity: 0; }
 .s3-gift { position: absolute; left: 50%; bottom: 15%; width: 22%; translate: -50% 0; z-index: 4; }
 .s3-char { bottom: 14.5%; }
 .s3-momonga { left: 4.5%; width: 13.5%; --bd: .3s; }
@@ -618,7 +580,7 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
 .pol {
   position: relative; display: block; width: 100%; text-align: left;
   background: var(--paper); border: 2.5px solid var(--ink); border-radius: 5px 4px 6px 4px;
-  padding: 8px 8px 32px; box-shadow: 0 4px 0 rgba(70, 58, 49, .10);
+  padding: 8px; box-shadow: 0 4px 0 rgba(70, 58, 49, .10);
   transition: translate .22s cubic-bezier(.3, 1.5, .5, 1), box-shadow .22s ease;
 }
 .pol:not(:disabled):hover, .pol:not(:disabled):focus-visible {
@@ -637,11 +599,6 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
 }
 .pol__img {
   width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
-}
-.pol__cap {
-  position: absolute; left: 10px; right: 10px; bottom: 6px; height: 19px;
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  font-weight: 700; font-size: 12.5px; color: var(--ink-soft); white-space: nowrap; overflow: hidden;
 }
 /* intentional empty frame: no broken image, a calm dashed slot */
 .pol.is--empty .pol__img { display: none; }
@@ -681,7 +638,7 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
 .dialog__frame {
   position: absolute; inset: 16px; margin: auto; height: fit-content;
   width: min(760px, calc(100vw - 24px)); max-height: calc(100svh - 32px); overflow: auto;
-  padding: 38px 52px 48px; background: var(--paper); border: 3px solid var(--ink);
+  padding: 16px 52px; background: var(--paper); border: 3px solid var(--ink);
   border-radius: 6px 5px 8px 6px; box-shadow: var(--shadow-lift);
   animation: pol-open .28s cubic-bezier(.25, 1.35, .45, 1) both;
 }
@@ -689,11 +646,6 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
 .dialog__img {
   display: block; width: 100%; max-height: calc(100svh - 150px); object-fit: contain;
   background: var(--paper-warm); border: 2px solid rgba(70, 58, 49, .14); border-radius: 2px;
-}
-.dialog__cap {
-  position: absolute; left: 48px; right: 48px; bottom: 13px; height: 20px;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: 13.5px; color: var(--ink-soft); text-align: center;
 }
 .dialog__close {
   position: absolute; top: 6px; right: 6px; z-index: 5; width: 38px; height: 38px;
@@ -772,7 +724,6 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
   .eyebrow { font-size: 11.5px; margin-bottom: 5px; }
   .lede { margin-top: 8px; font-size: 14px; line-height: 1.52; }
 
-  .giftbox__tag { font-size: 11px; padding: 1px 7px 2px; }
 
   /* S2 — header stacks above the indicator; meadow line sits high so every
      helper stands on the field, not in the sky */
@@ -799,7 +750,7 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
   .s3-canvas { aspect-ratio: 390 / 560; }
   .s3-head { left: 4%; right: 4%; }
   .s3-say {
-    left: 50%; translate: -50% 0; bottom: 64%; white-space: nowrap;
+    left: 50%; right: auto; translate: -50% 0; bottom: 64%; white-space: nowrap;
     text-align: center; font-size: 14px; padding: 7px 13px 8px;
   }
   .s3-say i { left: 50%; translate: -50% 0; }
@@ -825,15 +776,13 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
   .pol--2, .pol--4 { grid-column: span 6; margin-top: 0; }
   .pol--3, .pol--5 { grid-column: span 6; margin-top: 0; }
   .pol--6 { grid-column: span 12; }
-  .pol { padding: 6px 6px 26px; border-width: 2px; }
+  .pol { padding: 6px; border-width: 2px; }
   .pol__mat { aspect-ratio: 4 / 3; }
-  .pol__cap { left: 4px; right: 4px; bottom: 4px; height: 18px; font-size: 11px; }
   .pol.is--empty .pol__mat::before { width: 32px; height: 26px; border-width: 2.5px; }
 
   /* lightbox — nav moves to the bottom corners */
   .dialog__frame { padding: 36px 10px 48px; }
   .dialog__img { max-height: calc(100svh - 190px); }
-  .dialog__cap { left: 12px; right: 12px; bottom: 10px; font-size: 12.5px; }
   .dialog__nav { top: auto; bottom: 3px; width: 34px; height: 32px; font-size: 20px; }
   .dialog__nav:hover { transform: scale(1.06); }
   .dialog__nav--prev { left: 4px; transform: none; }
@@ -878,17 +827,22 @@ body:not(.is-started) .s2, .s3:not(.is-packing), .keepsake.is-locked { display: 
 .collect.is-complete { background: #ffe98d; }
 .station__scene { cursor: pointer; }
 .is-collected .station__scene { cursor: default; }
-.pick:not(.is-taken) { animation: point 1.9s ease-in-out infinite; }
-@keyframes point {
-  0%,100% { filter: drop-shadow(0 0 3px white); }
-  50% { filter: drop-shadow(0 0 10px #ff7bac); }
+.pick:not(.is-taken)::after {
+  content: ''; position: absolute; right: -8%; top: -11%; pointer-events: none;
+  width: 23%; aspect-ratio: .82; background: #ffbf36; clip-path: polygon(50% 0,64% 37%,100% 50%,64% 63%,50% 100%,36% 63%,0 50%,36% 37%);
+  animation: glint 2.4s ease-in-out var(--glint-delay, 0s) infinite;
+}
+.pick--note { --glint-delay: -.7s; }
+.pick--candle { --glint-delay: -1.4s; }
+@keyframes glint {
+  0%, 55%, 100% { opacity: 0; transform: scale(.45) rotate(-20deg); }
+  76% { opacity: 1; transform: scale(1.15) rotate(10deg); }
 }
 .s3-head { top: 9%; }
 .s3-openwrap { flex-direction: column; bottom: 0; gap: 18px; }
 .s3-gift { bottom: 21%; }
 .s3-char { bottom: 21%; }
 @media (min-width: 901px) { .s3-canvas { min-height: 660px; } }
-.s3-say { bottom: 49%; left: 28%; }
 .s3-hint { background: transparent; border: none; box-shadow: none; }
 .s3-openwrap.is-ready .s3-hint { background: transparent; }
 .s3 .btn--open { font-size: clamp(22px, min(3.35svh, 2.4vw), 32px); line-height: 1.25; padding: .52em 1.05em; }
@@ -898,13 +852,6 @@ body:not(.is-started) .s2, .s3:not(.is-packing), .keepsake.is-locked { display: 
 .s3.is-ready .giftbox.is-idle { animation: jiggle 3.5s ease-in-out infinite; transform-origin: 50% 95%; }
 @keyframes jiggle { 7% { transform: rotate(-3deg); } 13% { transform: rotate(3deg); } 20%, 100% { transform: rotate(0); } }
 .s3.is-ready .s3-gift { cursor: pointer; }
-.giftbox__body {
-  background: radial-gradient(circle, #fff7df 12%, transparent 14%) center / 20px 20px, #ff9eb6;
-  box-shadow: inset 0 -9px #ed769875;
-}
-.giftbox__lid { box-shadow: inset 0 -6px #ffcc6d; }
-.s3 .giftbox__bow { top: -136%; left: 36%; }
-.s3 .giftbox__candle { top: -118%; }
 .open-note { text-align: center; min-width: min(290px, 90vw); }
 .sheet { background: #ffd8e5; }
 .keepsake {
@@ -925,7 +872,6 @@ body:not(.is-started) .s2, .s3:not(.is-packing), .keepsake.is-locked { display: 
     font-weight: 800; padding: 8px 14px; margin-top: 20px;
   }
   .board-page .photos { scroll-margin-top: 64px; margin-top: 12px; }
-  .dialog__cap { left: 46px; right: 46px; line-height: 1.15; }
 }
 .crew-slot { max-width: 33%; }
 .pol::after {
@@ -939,8 +885,8 @@ body:not(.is-started) .s2, .s3:not(.is-packing), .keepsake.is-locked { display: 
 .voucher .pol__mat { border-radius: 12px; border: 2px dashed #a66a58; background: transparent; aspect-ratio: 1.11; }
 .voucher .pol__img { width: 55%; height: 51%; object-fit: contain; position: absolute; top: 7%; }
 .voucher .pol__cap {
-  display: block; position: absolute; bottom: 13%; height: auto; line-height: 1.15; font-weight: 800;
-  font-size: clamp(14px,1.3vw,20px); color: var(--ink);
+  position: absolute; left: 4px; right: 4px; bottom: 13%; line-height: 1.15;
+  font-size: clamp(14px,1.3vw,20px); font-weight: 700; color: var(--ink);
 }
 .voucher .pol__cap::after { content: 'Chạm để lật'; display:block; font-size: .72em; margin-top: .32em; }
 .voucher .punchline {
@@ -956,7 +902,7 @@ body:not(.is-started) .s2, .s3:not(.is-packing), .keepsake.is-locked { display: 
   .s3-openwrap { bottom: 1%; }
   .s3-canvas { min-height: 625px; }
   .s2-top { gap: 12px; }
-  .s3-say { bottom: 48%; left: 24%; }
+  .s3-say { bottom: 48%; }
 }
 @media (max-aspect-ratio: 6/5) {
 
@@ -984,16 +930,15 @@ body:not(.is-started) .s2, .s3:not(.is-packing), .keepsake.is-locked { display: 
 
   .s3-head { top: 0; }
   .s3-head h2 { font-size: min(7.35vw,32px); }
-  .s3-say { bottom: 74%; left: 50%; }
-  .s3 .s3-head { top: 4%; }
-  .s3-gift { bottom: 44%; width: 39%; }
+  .s3-say { bottom: 77%; left: 50%; }
+  .s3 .s3-head { top: 3%; }
+  .s3-gift { bottom: 44%; width: min(43%, 29svh, 187px); }
   .s3-momonga, .s3-racco { bottom: 44%; }
   .s3-chiikawa,.s3-hachiware,.s3-usagi,.s3-kurimanju { bottom: 20%; }
   .s3-openwrap { bottom: 0; gap: 9px; }
   .s3-openwrap .btn { font-size: 19px; min-width: 138px; justify-content: center; }
   .s3-canvas { min-height: 530px; max-height: 670px; }
   .s3 .stage { padding-block: clamp(30px, calc((100svh - 530px) / 2), 46px) 10px; }
-  .s3-gift .giftbox__note { left: 56%; top: 46%; width: 30%; }
 
   .keepsake { padding-top: 64px; }
   .photos { gap: 28px 12px; }
@@ -1022,7 +967,6 @@ body:not(.is-started) .s2, .s3:not(.is-packing), .keepsake.is-locked { display: 
   .s2-art { margin-top: 9px; }
   .s2 .stage { padding: 6px 0; }
   .st-say { font-size: 12px; padding: 4px 6px; }
-  .s3 .giftbox__tag { font-size: 10px; }
   .s3 .s3-head h2 { font-size: 23px; }
   .s3 .eyebrow { font-size: 12px; }
   .s3 .s3-openwrap .hint { padding: 3px 0; }
@@ -1098,7 +1042,6 @@ body.turning::after { opacity: 1; pointer-events: auto; }
 .open-note img { width: 118px; rotate: -8deg; }
 .dialog__img { border: 0; touch-action: pan-y pinch-zoom; }
 @media (max-width: 600px) and (min-height: 501px), (max-width: 499px) {
-  .s3-gift .giftbox__tag { font-size: 10px; bottom: 6%; }
   #tease { font-size: clamp(13px,3.75vw,16px); }
 }
 @media (max-aspect-ratio: 6/5) { .wish-star { top: -15%; } }

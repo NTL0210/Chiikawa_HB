@@ -221,15 +221,6 @@ body:has(#intro.running) { overflow: hidden; }
   content: ''; position: absolute; width: .8em; height: .8em; background: white;
   border-left: 2.5px solid; border-top: 2.5px solid; rotate: 45deg; top: -.44em; left: 44%;
 }
-#skipIntro {
-  position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; z-index: 4;
-  font: 400 14px "Segoe UI",sans-serif; padding: 10px 16px; min-height: 44px;
-  color: #bbb;
-}
-#intro:not(.dark) #skipIntro { top: auto; bottom: 6px; color: var(--text); background: var(--panel); border-radius: 6px; }
-#intro[data-act=jump] #skipIntro { color: white; text-shadow: 0 1px 5px black; }
-#skipIntro span { margin-left: 6px; }
-#intro[data-act="joke"] #skipIntro { color: #574b42; }
 #intro.curtain { opacity: 0; transition: opacity .52s ease; pointer-events: none; }
 @media (max-height: 490px) {
   #intro[data-act="joke"] #whisper { font-size: 16px; }

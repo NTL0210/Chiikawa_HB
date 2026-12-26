@@ -122,35 +122,84 @@
             <img class="shock" src="assets/scene/midnight.svg" alt="" aria-hidden="true">
             <p id="whisper" aria-live="polite" aria-atomic="true"></p>
         </div>
-        <button id="skipIntro" type="button" hidden>Bỏ qua <span aria-hidden="true">›</span></button>
     </section>
 
     <!-- Shared vector props: drawn in-page, no external files, no baked-in text. -->
     <svg class="svg-defs" aria-hidden="true" focusable="false">
         <defs>
+            <!-- Each prop is reused on the character, in the checklist and on the gift. -->
             <symbol id="sym-bow" viewBox="0 0 100 76">
-                <path d="M46 46 C 40 57 32 65 21 71 L 39 71 C 44 63 48 56 52 48 Z" fill="#ff98c9" stroke="#463a31" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M54 46 C 60 57 68 65 79 71 L 61 71 C 56 63 52 56 48 48 Z" fill="#ff98c9" stroke="#463a31" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M50 38 C 34 8 6 6 8 30 C 10 50 34 50 50 40 Z" fill="#ff98c9" stroke="#463a31" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M50 38 C 66 8 94 6 92 30 C 90 50 66 50 50 40 Z" fill="#ff98c9" stroke="#463a31" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M21 29 C 29 23 39 28 44 37 M79 29 C 71 23 61 28 56 37" fill="none" stroke="#463a31" stroke-width="4" stroke-linecap="round"/>
-                <ellipse cx="50" cy="40" rx="10.5" ry="11.5" fill="#fff3a6" stroke="#463a31" stroke-width="5"/>
+                <g stroke="#4d292a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+                    <path fill="#f46176" d="M40 29Q33 49 10 57L24 60L23 72Q44 66 51 35Q60 62 75 73L77 59L91 57Q68 47 62 29Z"/>
+                    <path fill="#c73858" stroke="none" d="M31 49Q43 45 48 34L43 30ZM54 35Q62 49 73 47L60 32Z"/>
+                    <path fill="#ff8190" d="M46 25C34 10 13-5 7 12C3 25 3 43 12 46Q24 51 47 36M54 25C72 5 91-2 94 16C96 27 95 42 89 45Q79 51 55 36"/>
+                    <path fill="#d8395b" stroke-width="2.6" d="M42 34C31 27 15 29 10 40Q14 54 42 36M58 34C71 26 87 31 91 41Q86 51 58 36"/>
+                    <path fill="none" stroke="#fff1dc" stroke-width="4" d="M12 23Q11 7 24 14M78 13Q86 9 87 19"/>
+                    <path fill="none" stroke="#9e3347" stroke-width="2.6" d="M31 22l10 6m18 0 9-5"/>
+                    <path fill="#ff6578" d="M41 24Q47 19 58 23Q62 25 60 36Q57 43 45 40Q37 39 41 24Z"/>
+                    <path fill="none" stroke="#ffd1be" d="M46 27l5-1"/>
+                </g>
             </symbol>
             <symbol id="sym-candle" viewBox="0 0 84 126">
-                <ellipse cx="42" cy="114" rx="36" ry="8" fill="#fffdf4" stroke="#463a31" stroke-width="5"/>
-                <path d="M14 110 C 14 90 24 82 42 82 C 60 82 70 90 70 110 Z" fill="#fff3a6" stroke="#463a31" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M23 85 C 32 80 52 80 61 85 C 55 93 29 93 23 85 Z" fill="#c98a5e" stroke="#463a31" stroke-width="4" stroke-linejoin="round"/>
-                <rect x="32" y="42" width="20" height="44" rx="7" fill="#fffdf4" stroke="#463a31" stroke-width="5"/>
-                <path d="M35 56 H49 M35 68 H49 M35 78 H49" stroke="#ff98c9" stroke-width="4.5" stroke-linecap="round"/>
-                <path d="M42 38 V 44" stroke="#463a31" stroke-width="4" stroke-linecap="round"/>
-                <path d="M42 4 C 55 19 52 32 42 38 C 32 32 29 19 42 4 Z" fill="#ffe38a" stroke="#463a31" stroke-width="5" stroke-linejoin="round"/>
+                <g stroke="#4d292a" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round">
+                    <path fill="#fff9dc" d="M29 77L30 116Q42 124 54 116L55 77Z"/>
+                    <path fill="#88cce6" stroke="none" d="M31 97L53 84V95L32 108ZM32 115L52 103V114Q46 119 39 118Z"/>
+                    <path fill="none" d="M42 54V32"/>
+                    <path fill="#ff9851" d="M48 3C45 11 26 15 31 30C36 43 54 37 54 25C54 18 47 15 48 3Z"/>
+                    <path fill="#fff498" stroke="none" d="M43 19Q29 33 42 34Q51 33 43 19Z"/>
+                    <path fill="#ffdc64" d="M34 48Q42 33 49 48L56 59L71 61Q87 63 75 75L64 85L66 101Q68 114 56 108L42 100L27 108Q14 115 17 100L20 85L8 75Q-4 63 13 61L28 59Z"/>
+                    <path fill="none" stroke="#fff6bd" stroke-width="5" d="M35 60L41 50M15 68l6-1"/>
+                    <path stroke="#ef8c77" stroke-width="6" d="M21 83l5 1m31 0 5-1"/>
+                    <path fill="none" stroke-width="4.8" d="M30 75v3m24-3v3"/>
+                    <path d="M38 81q4 6 8 0" fill="none" stroke-width="3"/>
+                </g>
             </symbol>
             <symbol id="sym-note" viewBox="0 0 104 76">
-                <rect x="8" y="10" width="88" height="56" rx="9" fill="#fffdf4" stroke="#463a31" stroke-width="5"/>
-                <path d="M10 15 L52 43 L94 15 L94 18 L52 47 L10 18 Z" fill="#ffdce9"/>
-                <path d="M10 15 L52 43 L94 15" fill="none" stroke="#463a31" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-                <path d="M24 58 H42 M62 58 H80" stroke="#9fc6ea" stroke-width="5" stroke-linecap="round"/>
-                <circle cx="52" cy="44" r="9" fill="#ff98c9" stroke="#463a31" stroke-width="4"/>
+                <g stroke="#4d292a" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.6">
+                    <path fill="#a9dff0" d="M4 12Q4 7 10 7L93 5Q100 5 100 11L101 64Q101 69 95 69L10 71Q4 71 4 65Z"/>
+                    <path fill="#d6f2fb" stroke-width="2.6" d="M6 66L42 35L63 34L99 66"/>
+                    <path fill="#fffdf1" d="M5 10Q6 7 12 7L93 5Q99 5 99 10L58 43Q53 47 47 43Z"/>
+                    <path fill="none" stroke="#ef8790" stroke-dasharray="6 7" stroke-width="3" d="M16 15L48 39M88 14L56 39"/>
+                    <g transform="translate(52 44) rotate(-7)" stroke-width="2.8">
+                        <circle cx="-14" cy="-12" r="6" fill="#4d292a"/>
+                        <circle cx="14" cy="-12" r="6" fill="#4d292a"/>
+                        <path fill="#fffdf1" d="M-19 2C-19-19 18-20 19 2Q19 16 0 16Q-19 16-19 2Z"/>
+                        <path stroke="#4d292a" stroke-width="7" d="M-7-1l-2 3m16-3 2 3"/>
+                        <path stroke="#ff9c9d" stroke-width="3.8" d="M-13 6h3m20 0h3"/>
+                        <path d="M-1 5h2"/>
+                    </g>
+                </g>
+            </symbol>
+            <g id="wrap-berry" stroke="#713434" stroke-width="2.1" stroke-linejoin="round">
+                <path fill="#ff6e73" d="M-10-4Q-9-12 0-8Q11-12 10-1Q9 6 1 12Q-8 9-10-4Z"/>
+                <path fill="#95c882" d="M-3-10Q-10-15-8-8L-12-5L-3-5L0 0L3-5L10-6L6-10Q9-15 1-11L0-14Z"/>
+                <path stroke="#fff1ac" stroke-linecap="round" d="M-5 0v1m9-1v1M0 5v1"/>
+            </g>
+            <symbol id="sym-parcel" viewBox="0 0 240 240">
+                <g stroke="#4d292a" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path fill="#ffedb4" d="M23 107L218 105L213 215Q213 225 202 225Q118 229 36 225Q26 225 26 216Z"/>
+                    <path stroke="none" fill="#ffcf8b" d="M28 135Q133 143 215 130L216 111L26 113ZM28 201Q30 216 46 216Q131 221 203 215L211 210Q213 224 202 223Q111 227 36 223Q28 223 28 215Z"/>
+                    <use href="#wrap-berry" transform="translate(51 150) rotate(-22)"/>
+                    <use href="#wrap-berry" transform="translate(191 202) rotate(19)"/>
+                    <use href="#wrap-berry" transform="translate(159 150) rotate(-12)"/>
+                    <path stroke="#fffdf3" stroke-width="6" d="M77 151l6 10m-8-2 11-6m-40 40 8 7m-7 1 5-10m103 9 8 7m-8 1 6-10m28-53 8 8m-8 0 7-9"/>
+                    <path fill="#ff7785" d="M97 123Q101 172 99 226H140Q138 181 141 122Z"/>
+                    <path fill="none" stroke="#ffcbc3" stroke-width="5" d="M106 136L107 219"/>
+                    <path fill="#c24557" stroke="none" d="M132 128L131 224H138L139 128Z"/>
+                    <path fill="#c57355" d="M23 109L43 85L200 84L217 107Q144 116 23 109Z"/>
+                    <path fill="none" stroke="#ffe8bd" stroke-width="4" d="M46 95Q139 98 198 93"/>
+                </g>
+            </symbol>
+            <symbol id="sym-lid" viewBox="0 0 240 240">
+                <g stroke="#4d292a" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round">
+                    <path fill="#fff5ce" d="M14 95L34 75Q37 72 48 72Q121 70 199 72Q206 72 209 77L226 94L218 105L18 102Z"/>
+                    <path fill="#ff8d96" d="M99 94L106 71H134L141 94Z"/>
+                    <path fill="#ffd685" d="M13 98Q13 93 21 93Q123 96 218 92Q227 92 227 97L226 122Q226 127 219 127Q124 133 19 127Q13 127 13 121Z"/>
+                    <path fill="none" stroke="#fff6ce" stroke-width="7" d="M19 111q10 16 20 0q10 16 20 0q10 16 20 0q10 16 20 0m42 0q10 16 20 0q10 16 20 0q10 16 20 0q10 16 19 0"/>
+                    <path fill="#ff7484" d="M96 95Q96 111 97 130L142 130L144 94Z"/>
+                    <path stroke="#ffd0c4" stroke-width="5" d="M103 101v23"/>
+                    <path fill="none" stroke="#fff7d0" d="M24 100l36 1"/>
+                </g>
             </symbol>
             <symbol id="sym-check" viewBox="0 0 24 24">
                 <path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -281,7 +330,7 @@
                             </div>
                         </article>
 
-                        <!-- station 2: Kurimanju — the candle stands on a little pudding by his cup -->
+                        <!-- station 2: Kurimanju — the star candle is by his cup -->
                         <article class="station station--kurimanju" data-station="candle">
                             <p class="st-say" data-miss="Nến ở đây này." data-thank="Bánh để Big Bro lo.">Nến ở đây này.</p>
                             <div class="station__scene">
@@ -346,8 +395,9 @@
 
                             <div class="s3-gift">
                                 <div class="giftbox giftbox--full is-idle" id="giftS3" aria-hidden="true">
-                                    <span class="giftbox__body"></span>
+                                    <svg class="giftbox__body" viewBox="0 0 240 240"><use href="#sym-parcel"/></svg>
                                     <span class="giftbox__lid">
+                                        <svg viewBox="0 0 240 240"><use href="#sym-lid"/></svg>
                                         <span class="giftbox__candle"><svg viewBox="0 0 84 126"><use href="#sym-candle"/></svg></span>
                                         <span class="giftbox__bow"><svg viewBox="0 0 100 76"><use href="#sym-bow"/></svg></span>
                                     </span>
@@ -418,27 +468,21 @@
                 <div class="photos" id="photos" aria-label="Ảnh kỷ niệm và phiếu quà bí mật">
                     <button class="pol pol--1" type="button" title="Bấm để xem ảnh">
                         <span class="pol__mat"><img class="pol__img" alt="Kỷ niệm 01"></span>
-                        <span class="pol__cap"><span>01</span></span>
                     </button>
                     <button class="pol pol--2" type="button" title="Bấm để xem ảnh">
                         <span class="pol__mat"><img class="pol__img" alt=""></span>
-                        <span class="pol__cap"><span>02</span></span>
                     </button>
                     <button class="pol pol--3" type="button" title="Bấm để xem ảnh">
                         <span class="pol__mat"><img class="pol__img" alt=""></span>
-                        <span class="pol__cap"><span>03</span></span>
                     </button>
                     <button class="pol pol--4" type="button" title="Bấm để xem ảnh">
                         <span class="pol__mat"><img class="pol__img" alt="Kỷ niệm 04"></span>
-                        <span class="pol__cap"><span>04</span></span>
                     </button>
                     <button class="pol pol--5" type="button" title="Bấm để xem ảnh">
                         <span class="pol__mat"><img class="pol__img" alt=""></span>
-                        <span class="pol__cap"><span>05</span></span>
                     </button>
                     <button class="pol pol--6" type="button" title="Bấm để xem ảnh">
                         <span class="pol__mat"><img class="pol__img" alt="Gấu Trúc cầm bó hoa hồng"></span>
-                        <span class="pol__cap"><span>06</span></span>
                     </button>
                 </div>
                 </div>
@@ -449,14 +493,13 @@
     </main>
 
     <!-- lightbox -->
-    <div class="dialog" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerCapText">
+    <div class="dialog" id="viewer" role="dialog" aria-modal="true" aria-label="Xem ảnh kỷ niệm">
         <div class="dialog__backdrop"></div>
         <figure class="dialog__frame">
             <button class="dialog__close" id="viewerClose" type="button" aria-label="Đóng ảnh">×</button>
             <button class="dialog__nav dialog__nav--prev" id="viewerPrev" type="button" aria-label="Ảnh trước">‹</button>
             <button class="dialog__nav dialog__nav--next" id="viewerNext" type="button" aria-label="Ảnh sau">›</button>
             <img class="dialog__img" id="viewerImg" alt="">
-            <figcaption class="dialog__cap"><span id="viewerCapText"></span></figcaption>
         </figure>
     </div>
 

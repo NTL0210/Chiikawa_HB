@@ -13,7 +13,7 @@
                     - `src`      : đường dẫn ảnh. Hỗ trợ .jpg / .jpeg / .png / .webp
                                    (đặt ảnh vào thư mục `assets/PIC/` rồi trỏ `src`
                                    tới đúng tên file trong đó).
-                    - `caption`  : chú thích dưới ảnh (tùy chọn, có thể bỏ trống).
+                    - `alt`  : mô tả ảnh cho trình đọc màn hình.
                     - `position` : object-position riêng cho từng ảnh, ví dụ
                                    '50% 50%' (ngang  trước, dọc sau). Bỏ trống
                                    thì dùng mặc định của khung.
@@ -41,11 +41,11 @@ window.CHIKAWA_GIFT = {
 
   /* ---- 6 ô ảnh trên trang kỷ niệm ----------------------------------------- */
   photos: [
-    { src: 'assets/PIC/01.webp', caption: 'Lúc thấy web lỗi.', position: '50% 30%' },
+    { src: 'assets/PIC/01.webp', alt: 'Cúc Gấu Trúc chống cằm', position: '50% 30%' },
     { voucher: 'Thẻ miễn cà khịa', icon: 'assets/characters/poses/chiikawa-fly.png', joke: 'Có hiệu lực 24 giờ. Tính từ hôm qua.' },
     { voucher: 'Xóa ảnh dìm', icon: 'assets/characters/poses/hachiware-happy.png', joke: 'Mày ráng giấu hình dìm m đi, mốt t đào được là m chết nha con.' },
-    { src: 'assets/PIC/04.webp', caption: 'Lúc vẫn tin cái nút Reset.', position: '35% 42%' },
+    { src: 'assets/PIC/04.webp', alt: 'Cúc Gấu Trúc nháy mắt, giơ tay chữ V', position: '35% 42%' },
     { voucher: 'Một lời khen', icon: 'assets/characters/usagi.png', joke: 'Gấu Trúc có gu chọn bạn tốt đấy. Ví dụ như Big Bro.' },
-    { src: 'assets/PIC/06.webp', framed: true, alt: 'Gấu Trúc cầm bó hoa hồng', caption: 'Lúc nhớ ra đứa nào gửi link.', position: '50% 50%' }
+    { src: 'assets/PIC/06.webp', framed: true, alt: 'Gấu Trúc cầm bó hoa hồng', position: '50% 50%' }
   ]
 };

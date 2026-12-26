@@ -4,7 +4,6 @@
   const intro = document.getElementById('intro');
   const reset = document.getElementById('resetPage');
   const status = document.getElementById('recoveryStatus');
-  const skip = document.getElementById('skipIntro');
   const whisper = document.getElementById('whisper');
   const fault = intro.querySelector('.fault');
   const theme = document.querySelector('meta[name="theme-color"]');
@@ -191,8 +190,6 @@
     if (running || intro.hidden || intro.inert) return;
     running = true;
     intro.classList.add('running');
-    skip.hidden = false;
-    skip.focus({preventScroll: true});
     reset.disabled = true;
     fault.inert = true;
     issue.inert = true;
@@ -278,7 +275,6 @@
     traceLine.removeAttribute('lang');
     traceLine.textContent = '00:00:00';
     fault.querySelector('.deleted span').textContent = '23:59:59';
-    skip.hidden = true;
     document.title = 'Runtime Error';
     theme.content = getComputedStyle(intro).backgroundColor;
     reset.focus({preventScroll: true});
@@ -294,7 +290,6 @@
     if (!running && retried && !intro.hidden && !intro.inert) running = true;
     showCard();
   }
-  skip.addEventListener('click', skipScene);
   document.addEventListener('keydown', event => {
     if (intro.hidden || intro.inert || event.key !== 'Escape') return;
     if (running || retried) skipScene();

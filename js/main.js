@@ -39,7 +39,6 @@
     var meta = (cfg.photos || [])[i] || {};
     photoMeta.push(meta);
     var img = $('.pol__img', btn);
-    var capText = $('.pol__cap span', btn);
     var num = ('0' + (i + 1)).slice(-2);
 
     var setEmpty = function () {
@@ -49,7 +48,6 @@
       btn.classList.add('is--empty');
       btn.disabled = true;
       btn.setAttribute('aria-disabled', 'true');
-      capText.textContent = num + ' · chưa dán ảnh';
       btn.title = 'Ô này chưa có ảnh — dán ảnh vào nhé';
       btn.setAttribute('aria-label', 'Kỷ niệm ' + num + ' (chưa dán ảnh)');
     };
@@ -58,7 +56,10 @@
       btn.classList.add('voucher');
       btn.setAttribute('aria-pressed', 'false');
       btn.title = 'Lật phiếu quà';
+      var capText = document.createElement('span');
+      capText.className = 'pol__cap';
       capText.textContent = meta.voucher;
+      btn.appendChild(capText);
       img.src = meta.icon;
       var reveal = document.createElement('span');
       reveal.className = 'punchline';
@@ -74,10 +75,8 @@
       img.fetchPriority = 'low';
       img.loading = 'lazy';
       img.src = meta.src;
-      img.alt = meta.alt || (meta.caption ? 'Kỷ niệm ' + num + ' — ' + meta.caption : 'Kỷ niệm ' + num);
-      capText.textContent = meta.caption || num;
-      btn.title = 'Bấm để xem ảnh' + (meta.caption ? ' — ' + meta.caption : '');
-      btn.setAttribute('aria-label', 'Xem ảnh kỷ niệm ' + num + (meta.caption ? ' — ' + meta.caption : ''));
+      img.alt = meta.alt || 'Kỷ niệm ' + num;
+      btn.setAttribute('aria-label', 'Xem ảnh ' + img.alt);
     }
   });
 
@@ -269,7 +268,7 @@
 
   /* ---------- 5. S2: the three pieces, owned by three helpers ----------
      Authoritative state: `collected` holds UNIQUE ids from data-item
-     ('ribbon' = Momonga's tail bow, 'candle' = Kurimanju's pudding candle,
+     ('ribbon' = Momonga's tail bow, 'candle' = Kurimanju's star candle,
      'note' = Raccoon's tucked birthday note). Counter, indicator, station
      looks and every gate derive from this one Set. */
   var REQUIRED = ['ribbon', 'candle', 'note'];
@@ -491,7 +490,6 @@
   /* ---------- 7. keepsake lightbox (photos + keyboard) ---------- */
   var viewer = $('#viewer');
   var viewerImg = $('#viewerImg');
-  var viewerCap = $('#viewerCapText');
   var viewerClose = $('#viewerClose');
   var viewerPrev = $('#viewerPrev');
   var viewerNext = $('#viewerNext');
@@ -534,7 +532,6 @@
     viewerImg.classList.toggle('framed', !!photoMeta[idx].framed);
     viewerImg.src = img.currentSrc || img.src;
     viewerImg.alt = img.alt || '';
-    viewerCap.textContent = photoMeta[idx].caption || ('Kỷ niệm ' + ('0' + (idx + 1)).slice(-2));
     if (!opener) opener = btn;
     viewer.classList.toggle('is-single', photoOrder().length < 2);
     viewer.classList.add('is-open');
