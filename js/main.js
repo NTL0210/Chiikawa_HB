@@ -2,9 +2,8 @@
    CHIIKAWA: Surprise nhỏ xíu của Chiikawa — story logic
    Vanilla JS, no dependencies. Runs after js/config.js at the end of <body>.
 
-   Flow: S1 (cake and invitation) → S2 (help Momonga, Kurimanju, Raccoon:
-   ribbon, candle, birthday note) → S3 (the finished gift + whole crew)
-   → restrained page-turn → keepsake album (six frames, three real photos).
+   Flow: collect the bow, candle and note (#s2) → blow out the candles (#s1)
+   → open the finished gift (#s3) → restrained page-turn → keepsake album (six frames, three real photos).
    ========================================================================== */
 (function () {
   'use strict';
@@ -128,8 +127,13 @@
   armReveal($('#s3'), 'is-live');
   armReveal($('#keepsake'), 'is-live');
 
-  /* The candles and the music are optional. */
+  /* The cake appears only after all three items have been found. */
   var cake = $('#cake');
+  var cakePage = $('#s1');
+  var giftLink = $('#s1Box');
+  var helpers = $('#s2');
+  var s3 = $('#s3');
+  var candlesOut = false;
   var tease = $('#tease');
   var firstLine = tease.textContent;
   if ('IntersectionObserver' in window) {
@@ -146,7 +150,7 @@
   var reactionTimer;
   var heroes = $$('.s1-art .char');
   var wishLine = 'Quả dâu ở giữa để Big Bro nha.';
-  function defaultLine() { return cake.classList.contains('is-out') ? wishLine : firstLine; }
+  function defaultLine() { return candlesOut ? wishLine : firstLine; }
   function cheer() {
     if (reduceMotion || !heroes[0].animate) return;
     heroes.forEach(function (hero, i) {
@@ -176,16 +180,19 @@
   });
 
   function setCandles(out) {
+    candlesOut = out;
+    giftLink.disabled = !out;
     cake.classList.toggle('is-out', out);
     cake.title = out ? 'Thắp lại nến' : 'Thổi nến';
     cake.setAttribute('aria-label', cake.title);
-    s1El.classList.toggle('wished', out);
+    cakePage.classList.toggle('wished', out);
     clearTimeout(reactionTimer);
     tease.textContent = defaultLine();
     if (out) cheer();
   }
   cake.addEventListener('click', function () {
-    setCandles(!cake.classList.contains('is-out'));
+    if (switching || cakePage.hidden || !allCollected() || finaleStaged) return;
+    setCandles(!candlesOut);
   });
 
   function visit(section) {
@@ -200,6 +207,7 @@
     function change() {
       document.body.classList.remove('turning');
       from.classList.remove('is-leaving');
+      to.hidden = false;
       to.classList.add('is-entering');
       to.setAttribute('tabindex', '-1');
       to.focus({preventScroll: true});
@@ -239,32 +247,18 @@
     flight.onfinish = flight.oncancel = function () { copy.remove(); };
   }
 
-  /* ---------- 4. S1: open the invitation → the helpers page ---------- */
-  var s1Box = $('#s1Box');
-  var giftS1 = $('#giftS1');
-  var s1El = $('#s1');
-  var s2 = $('#s2');
-  var s3 = $('#s3');
-  s1El.classList.add('is-live');
-  if (s1Box) {
-    s1Box.addEventListener('click', function () {
-      if (document.body.classList.contains('is-started')) {
-        if (switching) return;
-        visit(giftDelivered ? keepsakeEl : finaleStaged ? s3 : s2);
-        return;
-      }
-      $$('.pol__img').forEach(function (img) { img.loading = 'eager'; });
-      // A wish stays optional. Keep the day or night scene until it fades.
-      giftS1.classList.add('is-open');
-      giftS1.classList.remove('is-idle');
-      s1Box.classList.add('is-opened');
-      document.body.classList.add('is-started');
-      pose($('.s1-chiikawa'), 'is-react', 950);
-      pose($('.s1-chiikawa'), 'is-fly', 1400);
-      pose($('.s1-hach'), 'is-happy', 1650);
-      turnPage(s1El, s2, 130);
-    });
-  }
+  /* Collection → cake → gift. Earlier pages stay available for scrolling. */
+  giftLink.addEventListener('click', function () {
+    if (switching || !canProceed()) return;
+    if (finaleStaged) {
+      visit(giftDelivered ? keepsakeEl : s3);
+      return;
+    }
+    pose($('.s1-chiikawa'), 'is-react', 950);
+    pose($('.s1-chiikawa'), 'is-fly', 1400);
+    pose($('.s1-hach'), 'is-happy', 1650);
+    readyFinale();
+  });
 
   /* ---------- 5. S2: the three pieces, owned by three helpers ----------
      Authoritative state: `collected` holds UNIQUE ids from data-item
@@ -321,7 +315,7 @@
   }
 
   function collectFrom(btn) {
-    if (switching || !document.body.classList.contains('is-started') ||
+    if (switching || document.body.classList.contains('starting') ||
         !btn || btn.disabled || btn.classList.contains('is-taken')) return;
     var id = btn.dataset.item || '';
     if (REQUIRED.indexOf(id) === -1 || collected.has(id)) return;   /* exactly once per item */
@@ -357,19 +351,24 @@
     }
 
     syncCollect(id);
-    if (allCollected()) readyFinale();
+    if (allCollected()) {
+      $$('.pol__img').forEach(function (img) { img.loading = 'eager'; });
+      turnPage(helpers, cakePage, 420);
+    }
   }
   $$('.pick').forEach(function (btn) {
     btn.closest('.station__scene').addEventListener('click', function () { collectFrom(btn); });
   });
 
+  function canProceed() { return allCollected() && candlesOut; }
+
   function readyFinale() {
-    if (finaleStaged) return;
     finaleStaged = true;
     s3.classList.add('is-packing');
-    turnPage(s2, s3, 420);
+    cake.disabled = true;
+    turnPage(cakePage, s3, 180);
 
-    var base = reduceMotion ? 0 : 820;
+    var base = reduceMotion ? 0 : 650;
     var gap = reduceMotion ? 40 : 540;
     var chi = $('.s3-chiikawa'), hach = $('.s3-hachiware'), usa = $('.s3-usagi');
     var beats = [
@@ -396,13 +395,11 @@
     }, base + 3 * gap + (reduceMotion ? 60 : 200));
   }
 
-  /* ---------- 6. S3 → reveal → keepsake: open the gift ----------
-     The gate lives in the state functions: canOpenGift() guards the handler,
-     unlockAlbum() re-derives BOTH conditions (all items + opening completed)
-     and is the only writer of the unlocked album state. */
-  btnOpen.disabled = true;
-  function canOpenGift() { return s3.classList.contains('is-ready') && allCollected() && !opening && !giftDelivered; }
-  function canRevealAlbum() { return allCollected() && giftDelivered; }
+  /* The album requires a completed gift opening in the same run. */
+  function canOpenGift() {
+    return canProceed() && finaleStaged && s3.classList.contains('is-ready') && !opening && !giftDelivered;
+  }
+  function canRevealAlbum() { return canProceed() && giftDelivered; }
 
   function lockAlbum() {
     albumLocked = true;
@@ -613,14 +610,10 @@
     finaleStaged = false;
     opening = false;
 
-    document.body.classList.remove('is-open', 'is-started', 'turning');
+    document.body.classList.remove('is-open', 'turning');
     document.body.style.overflow = '';
-
-    if (giftS1) {
-      giftS1.classList.remove('is-open');
-      giftS1.classList.add('is-idle');
-    }
-    if (s1Box) s1Box.classList.remove('is-opened');
+    cakePage.hidden = true;
+    cake.disabled = false;
 
     giftS3.classList.remove('is-open', 'is-deco1', 'is-deco2', 'is-deco3');
     giftS3.classList.add('is-idle');
@@ -646,15 +639,11 @@
     });
     if (collect) collect.classList.remove('is-nudge', 'is-complete');
 
-    s2.classList.remove('is-live');
+    helpers.classList.remove('is-live');
     s3.classList.remove('is-live');
     keepsakeEl.classList.remove('is-live');
     lockAlbum();                               /* album hidden + inert for the next run */
     seen5 = false;
-
-    s1El.classList.remove('is-live');
-    void s1El.offsetWidth;
-    s1El.classList.add('is-live');
 
     viewer.classList.remove('is-open', 'is-single');
     opener = null;

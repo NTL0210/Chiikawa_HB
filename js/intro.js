@@ -7,7 +7,7 @@
   const whisper = document.getElementById('whisper');
   const fault = intro.querySelector('.fault');
   const theme = document.querySelector('meta[name="theme-color"]');
-  const cover = document.getElementById('s1');
+  const cover = document.getElementById('s2');
   const music = document.getElementById('music');
   const name = window.CHIKAWA_GIFT?.name || 'Gấu Trúc';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -286,14 +286,10 @@
   });
   reduced.addEventListener?.('change', () => { if (reduced.matches) showCard(); });
   reset.addEventListener('click', begin);
-  function skipScene() {
-    if (!running && retried && !intro.hidden && !intro.inert) running = true;
-    showCard();
-  }
   document.addEventListener('keydown', event => {
-    if (intro.hidden || intro.inert || event.key !== 'Escape') return;
-    if (running || retried) skipScene();
-    else toggleOverlay(fault.hidden);
+    if (event.key === 'Escape' && !running && !retried && !intro.hidden && !intro.inert) {
+      toggleOverlay(fault.hidden);
+    }
   });
   document.addEventListener('cardreplay', restart);
 })();

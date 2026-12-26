@@ -327,6 +327,8 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
   content: ''; position: absolute; left: 5%; right: 4%; bottom: 7%; height: 5px;
   border-top: 2px solid currentColor; rotate: -.6deg; border-radius: 61% 23% 0 0;
 }
+#s1Box:disabled { visibility: hidden; }
+#s1Box:enabled { animation: c-rise .4s ease-out backwards; }
 #giftS1 { width: 1.4em; height: .9em; transition: translate .25s; }
 #s1Box:hover #giftS1 { translate: 4px; }
 @media (min-width: 500px) and (max-height: 520px) {
@@ -799,10 +801,10 @@ canvas.confetti { position: fixed; inset: 0; z-index: 180; pointer-events: none;
 }
 
 /* Hand off to the next scene only when its controls are usable. */
-body:not(.is-started) .s2, .s3:not(.is-packing), .keepsake.is-locked { display: none; }
+.s3:not(.is-packing), .keepsake.is-locked { display: none; }
 .s2-top { flex-direction: column; align-items: center; text-align: center; gap: 18px; }
 .s2-head { max-width: none; }
-.s2-head .lede { margin-inline: auto; }
+.s2-head .lede { margin-inline: auto; text-wrap: balance; }
 .eyebrow { font-size: 15px; }
 .s2-head h2, .s3-head h2 { font-size: clamp(29px, 4.2vw, 62px); text-wrap: balance; color: #b6362b; }
 .s2-art { margin-top: 42px; }

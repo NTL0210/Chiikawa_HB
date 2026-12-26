@@ -214,74 +214,7 @@
     <main>
 
         <!-- ==================================================================
-             SCENE 1 — birthday cake and invitation
-        ================================================================== -->
-        <section class="scene s1" id="s1" aria-labelledby="s1Title">
-            <div class="stage">
-
-                <div class="night" aria-hidden="true"><i></i><i></i><i></i></div>
-                <div class="canvas s1-canvas">
-                    <header class="s1-head">
-                        <h1 id="s1Title"><img src="assets/scene/lettering.svg" alt="Happy Birthday"></h1>
-                        <p class="dedication">
-                            <strong class="js-name">Gấu Trúc</strong>
-                            <img src="assets/scene/panda.svg" alt="">
-                        </p>
-                    </header>
-                    <div class="s1-art">
-                        <button class="char char--chiikawa s1-chiikawa" type="button" aria-label="Chọc Chiikawa">
-                            <img src="assets/characters/chiikawa.png" alt="">
-                            <i class="blink" aria-hidden="true"></i>
-                            <i class="char__alt char__alt--fly"></i>
-                            <svg class="hat" viewBox="0 0 100 116" stroke="#4c3035" stroke-width="5" stroke-linejoin="round">
-                                <path fill="currentColor" d="M50 13L91 98Q50 116 9 98Z"/>
-                                <path fill="#fff7e3" stroke="none" d="M35 50L58 37 64 50 25 72ZM16 92L70 62 76 74 28 101 13 96Z"/>
-                                <circle cx="50" cy="15" r="12" fill="#ffda60"/>
-                                <path d="M12 96Q50 111 88 96" fill="none" stroke-width="15" stroke-linecap="round"/>
-                                <path d="M12 96Q50 111 88 96" fill="none" stroke="#ffdf75" stroke-width="7" stroke-linecap="round"/>
-                            </svg>
-                        </button>
-                        <button id="cake" type="button" aria-label="Thổi nến" title="Thổi nến">
-                            <img src="assets/scene/berry-cake.svg" alt="">
-                            <svg class="smoke" viewBox="0 0 100 60" aria-hidden="true">
-                                <path d="M27 56 C38 40 12 37 22 24 S34 15 23 3"/>
-                                <path d="M50 50 C39 37 61 31 50 20 S38 10 46 1"/>
-                                <path d="M73 56 C83 40 61 38 74 26 S86 15 76 4"/>
-                            </svg>
-                            <svg class="wish-star" aria-hidden="true" viewBox="0 0 64 64">
-                                <path d="M22 19Q32-10 42 19Q76 18 49 38Q58 70 32 52Q5 70 15 38Q-12 18 22 19Z" stroke="#533439" stroke-width="4" fill="#ffe875"/>
-                                <path d="M25 29v4m14-4v4m-10 3q3 4 6 0" stroke="#51343d" stroke-width="3" stroke-linecap="round" fill="none"/>
-                            </svg>
-                            <span class="flame"></span><span class="flame"></span><span class="flame"></span>
-                        </button>
-                        <button class="char char--hachiware s1-hach" type="button" aria-label="Chọc Hachiware">
-                            <img src="assets/characters/hachiware.png" alt="">
-                            <i class="blink" aria-hidden="true"></i>
-                            <i class="char__alt char__alt--happy"></i>
-                            <svg class="hat" viewBox="0 0 100 116" stroke="#4c3035" stroke-width="5" stroke-linejoin="round">
-                                <path fill="currentColor" d="M50 13L91 98Q50 116 9 98Z"/>
-                                <path fill="#fff7e3" stroke="none" d="M35 50L58 37 64 50 25 72ZM16 92L70 62 76 74 28 101 13 96Z"/>
-                                <circle cx="50" cy="15" r="12" fill="#ffda60"/>
-                                <path d="M12 96Q50 111 88 96" fill="none" stroke-width="15" stroke-linecap="round"/>
-                                <path d="M12 96Q50 111 88 96" fill="none" stroke="#ffdf75" stroke-width="7" stroke-linecap="round"/>
-                            </svg>
-                        </button>
-                    </div>
-                    <div class="invitation">
-                        <p id="tease" aria-live="polite">Thổi nến đi. Bấm vô cái bánh á.</p>
-                        <button class="btn unwrap" id="s1Box" type="button" aria-controls="s2">
-                            Big Bro, quà đâu?
-                            <svg id="giftS1" aria-hidden="true" viewBox="0 0 42 24" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M3 14Q16 10 38 12M28 3l11 9-12 9"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================================================================
-             SCENE 2 — pick up the three decorations
+             First, pick up the three decorations
         ================================================================== -->
         <section class="scene s2" id="s2" aria-labelledby="s2Title">
             <div class="stage">
@@ -289,8 +222,8 @@
                 <div class="canvas s2-canvas">
                     <div class="s2-top">
                         <header class="scene-head s2-head">
-                            <h2 id="s2Title">Ờ ha. Quên gói.</h2>
-                            <p class="lede">Gấu Trúc lấy giùm Big Bro ba món này cái.</p>
+                            <h2 id="s2Title">Big Bro giấu bánh rồi.</h2>
+                            <p class="lede">Gấu Trúc gom đủ ba món rồi thổi nến nha.</p>
                         </header>
 
                         <!-- small integrated 3-item indicator -->
@@ -363,6 +296,73 @@
                         </article>
                     </div>
 
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             Next, blow out the candles
+        ================================================================== -->
+        <section class="scene s1" id="s1" aria-labelledby="s1Title" hidden>
+            <div class="stage">
+
+                <div class="night" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="canvas s1-canvas">
+                    <header class="s1-head">
+                        <h1 id="s1Title"><img src="assets/scene/lettering.svg" alt="Happy Birthday"></h1>
+                        <p class="dedication">
+                            <strong class="js-name">Gấu Trúc</strong>
+                            <img src="assets/scene/panda.svg" alt="">
+                        </p>
+                    </header>
+                    <div class="s1-art">
+                        <button class="char char--chiikawa s1-chiikawa" type="button" aria-label="Chọc Chiikawa">
+                            <img src="assets/characters/chiikawa.png" alt="">
+                            <i class="blink" aria-hidden="true"></i>
+                            <i class="char__alt char__alt--fly"></i>
+                            <svg class="hat" viewBox="0 0 100 116" stroke="#4c3035" stroke-width="5" stroke-linejoin="round">
+                                <path fill="currentColor" d="M50 13L91 98Q50 116 9 98Z"/>
+                                <path fill="#fff7e3" stroke="none" d="M35 50L58 37 64 50 25 72ZM16 92L70 62 76 74 28 101 13 96Z"/>
+                                <circle cx="50" cy="15" r="12" fill="#ffda60"/>
+                                <path d="M12 96Q50 111 88 96" fill="none" stroke-width="15" stroke-linecap="round"/>
+                                <path d="M12 96Q50 111 88 96" fill="none" stroke="#ffdf75" stroke-width="7" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <button id="cake" type="button" aria-label="Thổi nến" title="Thổi nến">
+                            <img src="assets/scene/berry-cake.svg" alt="">
+                            <svg class="smoke" viewBox="0 0 100 60" aria-hidden="true">
+                                <path d="M27 56 C38 40 12 37 22 24 S34 15 23 3"/>
+                                <path d="M50 50 C39 37 61 31 50 20 S38 10 46 1"/>
+                                <path d="M73 56 C83 40 61 38 74 26 S86 15 76 4"/>
+                            </svg>
+                            <svg class="wish-star" aria-hidden="true" viewBox="0 0 64 64">
+                                <path d="M22 19Q32-10 42 19Q76 18 49 38Q58 70 32 52Q5 70 15 38Q-12 18 22 19Z" stroke="#533439" stroke-width="4" fill="#ffe875"/>
+                                <path d="M25 29v4m14-4v4m-10 3q3 4 6 0" stroke="#51343d" stroke-width="3" stroke-linecap="round" fill="none"/>
+                            </svg>
+                            <span class="flame"></span><span class="flame"></span><span class="flame"></span>
+                        </button>
+                        <button class="char char--hachiware s1-hach" type="button" aria-label="Chọc Hachiware">
+                            <img src="assets/characters/hachiware.png" alt="">
+                            <i class="blink" aria-hidden="true"></i>
+                            <i class="char__alt char__alt--happy"></i>
+                            <svg class="hat" viewBox="0 0 100 116" stroke="#4c3035" stroke-width="5" stroke-linejoin="round">
+                                <path fill="currentColor" d="M50 13L91 98Q50 116 9 98Z"/>
+                                <path fill="#fff7e3" stroke="none" d="M35 50L58 37 64 50 25 72ZM16 92L70 62 76 74 28 101 13 96Z"/>
+                                <circle cx="50" cy="15" r="12" fill="#ffda60"/>
+                                <path d="M12 96Q50 111 88 96" fill="none" stroke-width="15" stroke-linecap="round"/>
+                                <path d="M12 96Q50 111 88 96" fill="none" stroke="#ffdf75" stroke-width="7" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="invitation">
+                        <p id="tease" aria-live="polite">Thổi nến đi. Bấm vô cái bánh á.</p>
+                        <button class="btn unwrap" id="s1Box" type="button" aria-controls="s3" disabled>
+                            Big Bro, quà đâu?
+                            <svg id="giftS1" aria-hidden="true" viewBox="0 0 42 24" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 14Q16 10 38 12M28 3l11 9-12 9"/>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
